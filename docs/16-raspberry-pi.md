@@ -13,7 +13,7 @@
 2. Projekt holen: `git clone https://github.com/<DEIN-NAME>/ecash-solo-pool && cd ecash-solo-pool`
 3. `cp .env.example .env`, dann in `.env`:
    - **Fertige Images** (nach Phase 19): `NODE_IMAGE` und `POOL_IMAGE` auf die Images aus der GitHub Container Registry setzen und `docker compose pull`.
-   - **Selbst bauen:** die vier `ECASH_*`-Werte eintragen (`ecash-node/versions.env.example`), danach `docker compose build` (auf dem Pi ARM64 nativ; der Bau des Pool-Images lädt Node-Pakete und dauert einige Minuten).
+   - **Selbst bauen:** die beiden `ECASH_SRC_*`-Werte eintragen (stehen in `ecash-node/versions.env`), danach `docker compose build` (auf dem Pi ARM64 nativ; der Bau des Pool-Images lädt Node-Pakete und dauert einige Minuten).
 4. `docker compose up -d`
 5. Im Browser `http://<IP-des-Pi>:8781` öffnen (**über die IP-Adresse**, damit die Verbindungsseite die richtige Adresse vorschlägt), Auszahladresse eintragen (es gibt kein Passwort).
 6. Warten, bis die Node synchron ist (Dashboard → Übersicht → Node). Erst dann gibt der Pool Jobs aus.

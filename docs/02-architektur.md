@@ -8,7 +8,7 @@ Grundlage: `06-coinbase.md` (eCash-Regeln). Die Architektur stammt aus dem Peerc
 
 | Container | Aufgabe | Technik |
 |---|---|---|
-| `node` | eCash-Node, Blockchain, RPC | Offizielles Release-Binary (MIT), Prüfsumme wird verifiziert |
+| `node` | eCash-Node, Blockchain, RPC | Bitcoin ABC (MIT), aus dem Quelltext ohne jemalloc gebaut, Prüfsumme des Quelltexts wird verifiziert |
 | `stratum` | Stratum-V1-Server, Blockbau, Share- und Blockprüfung, VarDiff, Blockeinreichung | Python 3.11+, `asyncio`, `hashlib` |
 | `backend` | Dashboard-API, WebSocket, Datenbank, Einstellungen, Auth, Backup | FastAPI, SQLAlchemy, SQLite, Alembic |
 
