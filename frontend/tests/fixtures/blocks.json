@@ -1,0 +1,87 @@
+{
+ "blocks": [
+  {
+   "blocks_to_maturity": 100,
+   "confirmations": 1,
+   "found_at": 1796334062.5511754,
+   "hash": "5d9dc4b96c4b834c12b3833ec17f9522a68cfecdffec31d5d64d60a466e59494",
+   "height": 1000,
+   "history": [
+    [
+     1796334062.551,
+     "candidate",
+     "block built"
+    ],
+    [
+     1796334062.552,
+     "submitted",
+     "sending to node"
+    ],
+    [
+     1796334062.555,
+     "node_accepted",
+     "accepted by node, in best chain"
+    ]
+   ],
+   "maturity_confirmations": 101,
+   "payout_address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+   "payout_status": "immature",
+   "prev_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+   "reject_reason": null,
+   "reward_units": 312500000,
+   "reward_xec": "3125000",
+   "rpc_code": null,
+   "status": "node_accepted",
+   "submit_attempts": 1,
+   "submit_result": "null",
+   "template_id": "6930e875a1303199",
+   "updated_at": 1796334062.554692,
+   "worker": "rig1"
+  }
+ ],
+ "summary": {
+  "by_status": {
+   "node_accepted": 1
+  },
+  "last": {
+   "blocks_to_maturity": 100,
+   "confirmations": 1,
+   "found_at": 1796334062.5511754,
+   "hash": "5d9dc4b96c4b834c12b3833ec17f9522a68cfecdffec31d5d64d60a466e59494",
+   "height": 1000,
+   "history": [
+    [
+     1796334062.551,
+     "candidate",
+     "block built"
+    ],
+    [
+     1796334062.552,
+     "submitted",
+     "sending to node"
+    ],
+    [
+     1796334062.555,
+     "node_accepted",
+     "accepted by node, in best chain"
+    ]
+   ],
+   "maturity_confirmations": 101,
+   "payout_address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+   "payout_status": "immature",
+   "prev_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+   "reject_reason": null,
+   "reward_units": 312500000,
+   "reward_xec": "3125000",
+   "rpc_code": null,
+   "status": "node_accepted",
+   "submit_attempts": 1,
+   "submit_result": "null",
+   "template_id": "6930e875a1303199",
+   "updated_at": 1796334062.554692,
+   "worker": "rig1"
+  },
+  "total": 1
+ },
+ "total": 1
+}

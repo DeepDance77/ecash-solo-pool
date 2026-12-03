@@ -1,0 +1,43 @@
+{
+ "block_submitter": {
+  "accepted": 1,
+  "build_errors": 0,
+  "candidates": 1,
+  "rejected": 0,
+  "submitted": 1
+ },
+ "since_start": {
+  "accepted": 1,
+  "block_candidates_unhandled": 0,
+  "checked": 4,
+  "duplicate": 0,
+  "reached_network_target": 1,
+  "reasons": {
+   "network-target-reached": 1,
+   "unknown-job": 3
+  },
+  "rejected": 3,
+  "stale": 0
+ },
+ "stored": {
+  "accepted": 1,
+  "block_candidates": 1,
+  "blocks_accepted": 1,
+  "blocks_by_status": {
+   "node_accepted": 1
+  },
+  "blocks_rejected": 0,
+  "blocks_submitted": 1,
+  "by_status": {
+   "block_candidate": 1,
+   "rejected": 3
+  },
+  "checked": 4,
+  "note": "Gespeicherte Daten, begrenzt durch die Aufbewahrungsfrist der Shares.",
+  "reached_network_target": 1,
+  "rejected": 3,
+  "rejected_by_reason": {
+   "unknown-job": 3
+  }
+ }
+}

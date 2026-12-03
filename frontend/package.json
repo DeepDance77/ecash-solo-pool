@@ -1,0 +1,25 @@
+{
+  "name": "ecash-solo-pool-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dashboard fuer eCash Solo Pool (React, TypeScript, esbuild)",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "e2e": "node e2e/e2e.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^6.0.0"
+  }
+}

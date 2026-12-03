@@ -1,0 +1,244 @@
+{
+ "payout": {
+  "address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+  "configured": true,
+  "kind": "p2pkh",
+  "network": "regtest",
+  "script_hex": "76a914000102030405060708090a0b0c0d0e0f1011121388ac"
+ },
+ "restart_required_keys": [
+  "network",
+  "node_dbcache_mb",
+  "node_max_connections",
+  "node_prune_mb",
+  "stratum_port"
+ ],
+ "schema": {
+  "coinbase_tag": {
+   "default": "/xec-solo/",
+   "max_length": 40,
+   "pattern": "ascii",
+   "restart": false,
+   "type": "text"
+  },
+  "diff_mode": {
+   "default": "auto",
+   "options": [
+    "auto",
+    "fixed"
+   ],
+   "restart": false,
+   "type": "choice"
+  },
+  "ema_alpha": {
+   "default": 0.3,
+   "max": 1,
+   "min": 0.05,
+   "restart": false,
+   "type": "number"
+  },
+  "event_retention_days": {
+   "default": 90,
+   "max": 3650,
+   "min": 1,
+   "restart": false,
+   "type": "integer"
+  },
+  "honor_suggested": {
+   "default": true,
+   "restart": false,
+   "type": "boolean"
+  },
+  "log_level": {
+   "default": "INFO",
+   "options": [
+    "DEBUG",
+    "INFO",
+    "WARNING",
+    "ERROR"
+   ],
+   "restart": false,
+   "type": "choice"
+  },
+  "max_connections_per_ip": {
+   "default": 32,
+   "max": 10000,
+   "min": 1,
+   "restart": false,
+   "type": "integer"
+  },
+  "max_difficulty": {
+   "default": 1000000.0,
+   "max": 9007199254740992.0,
+   "min": 1e-10,
+   "restart": false,
+   "type": "number"
+  },
+  "max_miner_connections": {
+   "default": 100,
+   "max": 10000,
+   "min": 1,
+   "restart": false,
+   "type": "integer"
+  },
+  "max_step": {
+   "default": 4.0,
+   "max": 1024,
+   "min": 1.1,
+   "restart": false,
+   "type": "number"
+  },
+  "min_difficulty": {
+   "default": 1.0,
+   "max": 9007199254740992.0,
+   "min": 1e-10,
+   "restart": false,
+   "type": "number"
+  },
+  "min_shares": {
+   "default": 8,
+   "max": 100,
+   "min": 1,
+   "restart": false,
+   "type": "integer"
+  },
+  "miner_timeout": {
+   "default": 900.0,
+   "max": 86400,
+   "min": 30,
+   "restart": false,
+   "type": "number"
+  },
+  "network": {
+   "default": "main",
+   "options": [
+    "main",
+    "test",
+    "regtest"
+   ],
+   "restart": true,
+   "type": "choice"
+  },
+  "node_dbcache_mb": {
+   "default": 300,
+   "max": 16384,
+   "min": 4,
+   "restart": true,
+   "type": "integer"
+  },
+  "node_max_connections": {
+   "default": 40,
+   "max": 1000,
+   "min": 1,
+   "restart": true,
+   "type": "integer"
+  },
+  "node_prune_mb": {
+   "default": 0,
+   "max": 10000000,
+   "min": 0,
+   "restart": true,
+   "type": "integer"
+  },
+  "payout_address": {
+   "default": null,
+   "nullable": true,
+   "restart": false,
+   "type": "address"
+  },
+  "pool_hostname": {
+   "default": "",
+   "max_length": 253,
+   "pattern": "host",
+   "restart": false,
+   "type": "text"
+  },
+  "retarget_interval": {
+   "default": 60.0,
+   "max": 3600,
+   "min": 5,
+   "restart": false,
+   "type": "number"
+  },
+  "round_power_of_two": {
+   "default": true,
+   "restart": false,
+   "type": "boolean"
+  },
+  "share_retention_days": {
+   "default": 7,
+   "max": 365,
+   "min": 1,
+   "restart": false,
+   "type": "integer"
+  },
+  "start_difficulty": {
+   "default": 256.0,
+   "max": 9007199254740992.0,
+   "min": 1e-10,
+   "restart": false,
+   "type": "number"
+  },
+  "store_accepted_shares": {
+   "default": true,
+   "restart": false,
+   "type": "boolean"
+  },
+  "stratum_port": {
+   "default": 9877,
+   "max": 65535,
+   "min": 1,
+   "restart": true,
+   "type": "integer"
+  },
+  "target_share_time": {
+   "default": 15.0,
+   "max": 300,
+   "min": 1,
+   "restart": false,
+   "type": "number"
+  },
+  "unlimited_max_difficulty": {
+   "default": false,
+   "restart": false,
+   "type": "boolean"
+  },
+  "variance": {
+   "default": 0.4,
+   "max": 0.9,
+   "min": 0,
+   "restart": false,
+   "type": "number"
+  }
+ },
+ "settings": {
+  "coinbase_tag": "/xec-solo/",
+  "diff_mode": "auto",
+  "ema_alpha": 0.3,
+  "event_retention_days": 90,
+  "honor_suggested": true,
+  "log_level": "INFO",
+  "max_connections_per_ip": 32,
+  "max_difficulty": 1000000.0,
+  "max_miner_connections": 100,
+  "max_step": 4.0,
+  "min_difficulty": 1.0,
+  "min_shares": 8,
+  "miner_timeout": 900.0,
+  "network": "regtest",
+  "node_dbcache_mb": 300,
+  "node_max_connections": 40,
+  "node_prune_mb": 0,
+  "payout_address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+  "pool_hostname": "",
+  "retarget_interval": 60.0,
+  "round_power_of_two": true,
+  "share_retention_days": 7,
+  "start_difficulty": 256.0,
+  "store_accepted_shares": true,
+  "stratum_port": 9877,
+  "target_share_time": 15.0,
+  "unlimited_max_difficulty": false,
+  "variance": 0.4
+ }
+}

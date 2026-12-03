@@ -1,0 +1,20 @@
+{
+ "events": [
+  {
+   "data": "{\"by\":\"admin\",\"address\":\"mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth\"}",
+   "id": 2,
+   "level": "INFO",
+   "message": null,
+   "time": 1796334062.5497372,
+   "type": "payout_changed"
+  },
+  {
+   "data": "{\"keys\":[\"payout_address\"],\"by\":\"admin\"}",
+   "id": 1,
+   "level": "INFO",
+   "message": null,
+   "time": 1796334062.5497332,
+   "type": "settings_changed"
+  }
+ ]
+}

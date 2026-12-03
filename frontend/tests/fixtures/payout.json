@@ -1,0 +1,21 @@
+{
+ "address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+ "configured": true,
+ "history": [
+  {
+   "address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+   "changed_at": 1796334062.5476298,
+   "changed_by": "admin",
+   "id": 1,
+   "kind": "p2pkh",
+   "network": "regtest",
+   "node_confirmed": 1,
+   "previous_address": null,
+   "script_hex": "76a914000102030405060708090a0b0c0d0e0f1011121388ac"
+  }
+ ],
+ "kind": "p2pkh",
+ "network": "regtest",
+ "note": "Die Blockbelohnung geht direkt an diese Adresse. Der Pool kennt keine privaten Schluessel.",
+ "script_hex": "76a914000102030405060708090a0b0c0d0e0f1011121388ac"
+}

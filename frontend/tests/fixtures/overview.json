@@ -1,0 +1,208 @@
+{
+ "node": {
+  "best_hash": "abababababababababababababababababababababababababababababababab",
+  "blocks": 1000,
+  "chain": "regtest",
+  "degraded": [],
+  "difficulty_tip": 12.5,
+  "fullversion": null,
+  "headers": 1000,
+  "ibd": false,
+  "message": "Letzter Block ist aelter als 2 Stunden",
+  "mining_ready": true,
+  "mining_ready_reason": "Voraussetzungen fuer getblocktemplate erfuellt",
+  "network_ghps": 1500.0,
+  "network_hashps": 1500000000000.0,
+  "next_bits": "207fffff",
+  "next_miner_units": 256250000,
+  "next_miner_xec": "2562500",
+  "next_minerfund_units": 25000000,
+  "next_reward_units": 312500000,
+  "next_reward_xec": "3125000",
+  "next_staking_units": 31250000,
+  "next_target": "7fffff0000000000000000000000000000000000000000000000000000000000",
+  "peers": 3,
+  "peers_in": 2,
+  "peers_out": 1,
+  "size_on_disk": 123456789,
+  "state": "synced",
+  "subversion": "/Bitcoin ABC:0.34.6(EB32.0)/",
+  "sync_blocks_percent": 100.0,
+  "sync_percent_estimate": 99.99,
+  "template_height": 1000,
+  "tip_age_seconds": 1795334062,
+  "tip_time": 1000000,
+  "updated_at": 1796334062,
+  "warnings": ""
+ },
+ "payout": {
+  "address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+  "configured": true,
+  "kind": "p2pkh",
+  "network": "regtest",
+  "script_hex": "76a914000102030405060708090a0b0c0d0e0f1011121388ac"
+ },
+ "pool": {
+  "blocks": {
+   "by_status": {
+    "node_accepted": 1
+   },
+   "last": {
+    "blocks_to_maturity": 100,
+    "confirmations": 1,
+    "found_at": 1796334062.5511754,
+    "hash": "5d9dc4b96c4b834c12b3833ec17f9522a68cfecdffec31d5d64d60a466e59494",
+    "height": 1000,
+    "history": [
+     [
+      1796334062.551,
+      "candidate",
+      "block built"
+     ],
+     [
+      1796334062.552,
+      "submitted",
+      "sending to node"
+     ],
+     [
+      1796334062.555,
+      "node_accepted",
+      "accepted by node, in best chain"
+     ]
+    ],
+    "maturity_confirmations": 101,
+    "payout_address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+    "payout_status": "immature",
+    "prev_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "reject_reason": null,
+    "reward_units": 312500000,
+    "reward_xec": "3125000",
+    "rpc_code": null,
+    "status": "node_accepted",
+    "submit_attempts": 1,
+    "submit_result": "null",
+    "template_id": "6930e875a1303199",
+    "updated_at": 1796334062.554692,
+    "worker": "rig1"
+   },
+   "total": 1
+  },
+  "status": {
+   "current_job": "3ecc48a8",
+   "mining_blocked_reason": null,
+   "network": "regtest",
+   "payout_configured": true,
+   "running": true,
+   "storage": {
+    "dropped_events": 0,
+    "dropped_shares": 0,
+    "flush_errors": 0,
+    "pending": 0,
+    "skipped_shares": 0,
+    "written": 21
+   },
+   "stratum_port": 41283,
+   "submitter": {
+    "accepted": 1,
+    "build_errors": 0,
+    "candidates": 1,
+    "rejected": 0,
+    "submitted": 1
+   },
+   "template": {
+    "age_seconds": 0.5,
+    "bits": "207fffff",
+    "coinbase_value": 312500000,
+    "height": 1000,
+    "miner_value": 256250000,
+    "minerfund_value": 25000000,
+    "prev_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "staking_value": 31250000,
+    "target": "7fffff0000000000000000000000000000000000000000000000000000000000",
+    "template_id": "6930e875a1303199",
+    "transactions": 0
+   },
+   "template_manager": {
+    "errors": 0,
+    "longpoll_timeouts": 0,
+    "new_blocks": 1,
+    "not_ready": 0,
+    "stale_ignored": 0,
+    "templates": 1,
+    "updates": 0,
+    "watchdog_triggers": 0
+   },
+   "uptime": 0.5,
+   "validator": {
+    "accepted": 1,
+    "block_candidates_unhandled": 0,
+    "checked": 4,
+    "duplicate": 0,
+    "reached_network_target": 1,
+    "reasons": {
+     "network-target-reached": 1,
+     "unknown-job": 3
+    },
+    "rejected": 3,
+    "stale": 0
+   },
+   "vardiff": {
+    "mode": "auto",
+    "sessions": 1
+   },
+   "websocket_clients": 0
+  },
+  "stratum_port": 9877,
+  "totals": {
+   "accepted": 1,
+   "block_candidates": 1,
+   "blocks_accepted": 1,
+   "dropped_miners": 0,
+   "hashrate": {
+    "15m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "shares": 0,
+     "window": 900
+    },
+    "1h": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "shares": 0,
+     "window": 3600
+    },
+    "1m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "shares": 0,
+     "window": 60
+    },
+    "24h": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "shares": 0,
+     "window": 86400
+    },
+    "5m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "shares": 0,
+     "window": 300
+    }
+   },
+   "hashrate_is_estimate": true,
+   "miners_offline": 1,
+   "miners_online": 1,
+   "miners_silent": 0,
+   "miners_total": 2,
+   "rejected": 3,
+   "stale": 0
+  }
+ },
+ "time": 1796334063.0033455
+}

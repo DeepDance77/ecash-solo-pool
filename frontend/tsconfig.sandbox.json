@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": ["/opt/npm-tools/node_modules/@types"],
+    "paths": {
+      "react": ["./sandbox/react-shim.d.ts"],
+      "react/jsx-runtime": ["./sandbox/react-shim.d.ts"],
+      "react-dom/client": ["./sandbox/react-shim.d.ts"],
+      "react-dom/server": ["./sandbox/react-shim.d.ts"]
+    }
+  },
+  "include": ["src", "tests", "sandbox"]
+}

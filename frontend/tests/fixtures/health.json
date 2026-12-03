@@ -1,0 +1,14 @@
+{
+ "database": {
+  "ok": true,
+  "version": 1
+ },
+ "node": {
+  "mining_ready": true,
+  "state": "synced"
+ },
+ "ok": true,
+ "pool": {
+  "running": true
+ }
+}
