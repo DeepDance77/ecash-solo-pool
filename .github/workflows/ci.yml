@@ -1,0 +1,62 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Versionen pruefen
+        run: python scripts/check_version.py
+      - name: Python-Tests (nur Standardbibliothek)
+        run: PYTHONPATH=common:backend:tests:stratum python -m unittest discover -s tests
+
+  api-transport:
+    # Der FastAPI-Transport braucht Zusatzpakete; hier wird er erstmals wirklich ausgefuehrt.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fastapi httpx uvicorn websockets
+      - run: PYTHONPATH=common:backend:stratum python scripts/smoke_api.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell-Skripte pruefen
+        run: |
+          sh -n scripts/pi_check.sh
+          sh -n ecash-node/entrypoint.sh
+          sh -n ecash-node/healthcheck.sh
+      - name: Compose-Datei pruefen
+        run: |
+          cp .env.example .env
+          docker compose config -q
