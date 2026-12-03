@@ -17,6 +17,6 @@ Aufruf auf dem Pi: `docker exec -i <web-container> python - [--address <adresse>
 | `-avalanchestakingrewards=1` | ungeprüft |
 | `validateaddress` liefert scriptPubKey | ungeprüft |
 | Docker-Build, arm64-Binary | ungebaut |
-| SHA256-Werte | vom Betreiber einzutragen |
+| Node-Bau aus Quelltext (ohne jemalloc), Start auf Pi 5 | ungetestet; offizielles Binary stürzte am Pi ab |
 | Reife 100 | ungeprüft |
 | Echter Blockfund | nicht erfolgt |

@@ -13,7 +13,7 @@ MIT (`LICENSE`). Kein Code aus ckpool (GPLv3), 5tratumOS/AxeSuite/5tratStore (BS
 | uvicorn | ASGI-Server | BSD-3-Clause |
 | websockets | WebSocket für uvicorn | BSD-3-Clause |
 | React, React DOM | Dashboard | MIT |
-| Bitcoin ABC 0.34.6 (offizielle Binaries) | Node (eigener Container, unverändert) | MIT |
+| Bitcoin ABC 0.34.6 (Quelltext, selbst gebaut ohne jemalloc) | Node (eigener Container) | MIT |
 | tini | Init im Pool-Container | MIT |
 
 ## Nur Entwicklung / Test
@@ -30,7 +30,7 @@ Keine Abhängigkeit mit Copyleft-Wirkung auf den eigenen Code. Es werden keine B
 | Datei | Zweck |
 |---|---|
 | `ci.yml` | Python-Tests (3.11–3.13), Versionsprüfung, FastAPI-Transport-Smoketest, Frontend (Typprüfung, Tests, Build), Shell-/Compose-Prüfung |
-| `docker.yml` | Bau des Pool-Images für amd64 und arm64 (ohne Veröffentlichung); Node-Image mit den Werten aus `ecash-node/versions.env` |
+| `docker.yml` | Bau des Pool-Images für amd64 und arm64 (ohne Veröffentlichung); Node-Image (nativ je Architektur) mit den Werten aus `ecash-node/versions.env` |
 | `security.yml` | CodeQL, `npm audit`, `pip-audit`, Secret-Scan (wöchentlich und bei jeder Änderung) |
 | `release.yml` | bei Tag `vX.Y.Z`: Tests, Multi-Arch-Images nach ghcr.io, Store-Archiv, GitHub-Release |
 | `dependabot.yml` | wöchentliche Updates für npm, Actions und Docker |

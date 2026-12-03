@@ -12,10 +12,8 @@ services:
     build:
       context: ./ecash-node
       args:
-        ECASH_URL_AMD64: ${ECASH_URL_AMD64:-}
-        ECASH_SHA256_AMD64: ${ECASH_SHA256_AMD64:-}
-        ECASH_URL_ARM64: ${ECASH_URL_ARM64:-}
-        ECASH_SHA256_ARM64: ${ECASH_SHA256_ARM64:-}
+        ECASH_SRC_URL: ${ECASH_SRC_URL:-}
+        ECASH_SRC_SHA256: ${ECASH_SRC_SHA256:-}
     image: ${NODE_IMAGE:-ecash-solo-pool-node:local}
     restart: unless-stopped
     stop_grace_period: 120s          # die Node schreibt beim Beenden ihren Zustand; abgebrochene Beendigung kostet Zeit beim naechsten Start

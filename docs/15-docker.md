@@ -7,7 +7,7 @@ Dateien: `docker-compose.yml`, `Dockerfile` (Pool), `ecash-node/Dockerfile` (Nod
 ## Aufbau
 | Dienst | Image | Aufgabe | Ports (Host) |
 |---|---|---|---|
-| `node` | `ecash-node/Dockerfile` (offizielles Release-Binary, SHA256-geprüft) | eCash-Node, RPC nur intern | 8333 (P2P) |
+| `node` | `ecash-node/Dockerfile` (Bitcoin ABC aus Quelltext, ohne jemalloc, SHA256-geprüft) | eCash-Node, RPC nur intern | 8333 (P2P) |
 | `pool` | `Dockerfile` (mehrstufig: Node baut das Frontend, Python 3.12 läuft) | Stratum, API, Dashboard, SQLite | 9877 (Stratum), 8781 (Dashboard) |
 
 Netze: `internal` (`internal: true`, kein Weg nach außen) trägt den RPC zwischen Pool und Node. `edge` trägt P2P und die veröffentlichten Ports. **Der RPC-Port 8332 wird nirgends veröffentlicht.** Die RPC-Zugangsdaten erzeugt der Node beim ersten Start zufällig (`/secrets/node-rpc.env`, Modus 0600, Passwort nie in der Konfiguration oder im Log); beide Container laufen mit UID 1500, damit sie die Datei teilen.
@@ -23,7 +23,7 @@ Volumes (überleben Updates und Neustarts): `node-data` (Blockchain), `pool-data
 | Geringer RAM | `mem_limit` (Node 2 GB, Pool 512 MB, per `.env`), `DBCACHE_MB` 300 |
 | Saubere Trennung | zwei Container, ein internes Netz, Nur-Lese-Dateisystem und `cap_drop: ALL` für den Pool |
 | Persistenz | drei benannte Volumes |
-| ARM64 und AMD64 | beide Basis-Images sind Multi-Arch; Node-Image wählt das Binary nach `TARGETARCH` |
+| ARM64 und AMD64 | beide Basis-Images sind Multi-Arch; Node-Image wird auf jeder Architektur nativ aus dem Quelltext gebaut |
 | Sicheres Beenden | Node 120 s, Pool 30 s Wartezeit |
 
 ## Start
@@ -38,7 +38,7 @@ Dashboard: `http://<IP>:8781`. Die Node braucht für die erste Synchronisierung 
 ```
 docker buildx build --platform linux/amd64,linux/arm64 -t <registry>/ecash-solo-pool:<version> --push .
 docker buildx build --platform linux/amd64,linux/arm64 -t <registry>/ecash-solo-pool-node:<version> \
-  --build-arg ECASH_URL_AMD64=... --build-arg ECASH_SHA256_AMD64=... --build-arg ECASH_URL_ARM64=... --build-arg ECASH_SHA256_ARM64=... --push ecash-node
+  --build-arg ECASH_SRC_URL=... --build-arg ECASH_SRC_SHA256=... --push ecash-node
 ```
 Der automatisierte Bau über GitHub Actions folgt in Phase 19.
 
