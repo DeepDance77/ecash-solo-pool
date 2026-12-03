@@ -1,0 +1,212 @@
+{
+ "miners": [
+  {
+   "abnormal_disconnects": 0,
+   "accepted": 1,
+   "address": "Paddr",
+   "best_share_difficulty": 6.366812840127798e-10,
+   "block_candidates": 1,
+   "blocks_accepted": 1,
+   "connected_for": 0.5,
+   "connects": 1,
+   "disconnects": 0,
+   "duplicates": 0,
+   "first_seen": 1796334062.5505865,
+   "hashrate": {
+    "15m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 900
+    },
+    "1h": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 3600
+    },
+    "1m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 60
+    },
+    "24h": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 86400
+    },
+    "5m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 300
+    }
+   },
+   "hashrate_average": null,
+   "hashrate_current": null,
+   "hashrate_is_estimate": true,
+   "ip": "127.0.0.1",
+   "ips": [
+    "127.0.0.1"
+   ],
+   "last_attempt_at": 1796334062.5571625,
+   "last_connect_at": 1796334062.5505865,
+   "last_disconnect_at": null,
+   "last_disconnect_reason": null,
+   "last_seen": 1796334062.5566306,
+   "last_share_ago": 0.4,
+   "last_share_at": 1796334062.5566306,
+   "online": true,
+   "online_seconds": 0.5,
+   "rejected": 3,
+   "rejected_by_reason": {
+    "unknown-job": 3
+   },
+   "sessions": 1,
+   "share_difficulty": 256.0,
+   "stale": 0,
+   "status": "online",
+   "user_agent": "test/1",
+   "worker": "rig1"
+  },
+  {
+   "abnormal_disconnects": 0,
+   "accepted": 0,
+   "address": "Paddr",
+   "best_share_difficulty": 0.0,
+   "block_candidates": 0,
+   "blocks_accepted": 0,
+   "connected_for": null,
+   "connects": 1,
+   "disconnects": 1,
+   "duplicates": 0,
+   "first_seen": 1796334062.5571625,
+   "hashrate": {
+    "15m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 900
+    },
+    "1h": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 3600
+    },
+    "1m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 60
+    },
+    "24h": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 86400
+    },
+    "5m": {
+     "hashrate": null,
+     "partial": true,
+     "rel_error": null,
+     "reliable": false,
+     "shares": 0,
+     "window": 300
+    }
+   },
+   "hashrate_average": null,
+   "hashrate_current": null,
+   "hashrate_is_estimate": true,
+   "ip": "127.0.0.1",
+   "ips": [],
+   "last_attempt_at": 1796334062.5571625,
+   "last_connect_at": 1796334062.5571625,
+   "last_disconnect_at": 1796334062.5577319,
+   "last_disconnect_reason": "eof",
+   "last_seen": 1796334062.5577319,
+   "last_share_ago": null,
+   "last_share_at": null,
+   "online": false,
+   "online_seconds": 0.0,
+   "rejected": 0,
+   "rejected_by_reason": {},
+   "sessions": 0,
+   "share_difficulty": 256.0,
+   "stale": 0,
+   "status": "offline",
+   "user_agent": "test/1",
+   "worker": "rig2"
+  }
+ ],
+ "totals": {
+  "accepted": 1,
+  "block_candidates": 1,
+  "blocks_accepted": 1,
+  "dropped_miners": 0,
+  "hashrate": {
+   "15m": {
+    "hashrate": null,
+    "partial": true,
+    "rel_error": null,
+    "shares": 0,
+    "window": 900
+   },
+   "1h": {
+    "hashrate": null,
+    "partial": true,
+    "rel_error": null,
+    "shares": 0,
+    "window": 3600
+   },
+   "1m": {
+    "hashrate": null,
+    "partial": true,
+    "rel_error": null,
+    "shares": 0,
+    "window": 60
+   },
+   "24h": {
+    "hashrate": null,
+    "partial": true,
+    "rel_error": null,
+    "shares": 0,
+    "window": 86400
+   },
+   "5m": {
+    "hashrate": null,
+    "partial": true,
+    "rel_error": null,
+    "shares": 0,
+    "window": 300
+   }
+  },
+  "hashrate_is_estimate": true,
+  "miners_offline": 1,
+  "miners_online": 1,
+  "miners_silent": 0,
+  "miners_total": 2,
+  "rejected": 3,
+  "stale": 0
+ }
+}

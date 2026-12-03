@@ -1,0 +1,40 @@
+{
+ "candidates": [
+  {
+   "host": "192.168.178.50",
+   "scope": "private",
+   "source": "request-host"
+  },
+  {
+   "host": "192.0.2.2",
+   "note": "kann eine Container-Adresse sein, wenn die Anwendung in Docker laeuft",
+   "scope": "private",
+   "source": "interface:eth0"
+  }
+ ],
+ "interfaces": [
+  {
+   "ifname": "eth0",
+   "ip": "192.0.2.2",
+   "scope": "private"
+  }
+ ],
+ "miner_config": {
+  "host": "192.168.178.50",
+  "password": "x",
+  "port": 9877,
+  "text": "URL:      stratum+tcp://192.168.178.50:9877\nHost:     192.168.178.50\nPort:     9877\nBenutzer: mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.worker1\nPasswort: x",
+  "url": "stratum+tcp://192.168.178.50:9877",
+  "user": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.worker1"
+ },
+ "password": "x",
+ "payout_configured": true,
+ "public_ip": null,
+ "public_ip_note": "Automatische Ermittlung ist aus (sie braucht einen Abruf bei einem externen Dienst).",
+ "recommended_host": "192.168.178.50",
+ "router_hint": "Portfreigabe im Router ist NUR noetig, wenn Miner von AUSSERHALB deines Heimnetzes verbinden sollen (z. B. aus dem Internet). Miner im selben Netzwerk brauchen keine Freigabe. Gib nur den Stratum-Port frei, niemals den eCash-RPC-Port, und aktiviere fuer den Zugriff von aussen unbedingt das Admin-Passwort. Hat dein Router eine WAN-Adresse aus 100.64.x.x bis 100.127.x.x (Carrier-Grade-NAT), ist von aussen keine Portfreigabe moeglich.",
+ "stratum_port": 9877,
+ "stratum_url": "stratum+tcp://192.168.178.50:9877",
+ "username": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.worker1",
+ "username_template": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.<workername>"
+}

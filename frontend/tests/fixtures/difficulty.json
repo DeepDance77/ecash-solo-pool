@@ -1,0 +1,51 @@
+{
+ "miners": [
+  {
+   "hashrate_current": null,
+   "share_difficulty": 256.0,
+   "worker": "rig1"
+  },
+  {
+   "hashrate_current": null,
+   "share_difficulty": 256.0,
+   "worker": "rig2"
+  }
+ ],
+ "recent_changes": [
+  {
+   "hashrate": null,
+   "id": 2,
+   "ip": "127.0.0.1",
+   "new": 256.0,
+   "old": null,
+   "reason": "initial",
+   "session": "4c50a764",
+   "time": 1796334062.5572941,
+   "worker": "rig2"
+  },
+  {
+   "hashrate": null,
+   "id": 1,
+   "ip": "127.0.0.1",
+   "new": 256.0,
+   "old": null,
+   "reason": "initial",
+   "session": "b098aa26",
+   "time": 1796334062.5507843,
+   "worker": "rig1"
+  }
+ ],
+ "settings": {
+  "diff_mode": "auto",
+  "ema_alpha": 0.3,
+  "max_difficulty": 1000000.0,
+  "max_step": 4.0,
+  "min_difficulty": 1.0,
+  "min_shares": 8,
+  "retarget_interval": 60.0,
+  "start_difficulty": 256.0,
+  "target_share_time": 15.0,
+  "unlimited_max_difficulty": false,
+  "variance": 0.4
+ }
+}

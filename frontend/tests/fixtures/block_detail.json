@@ -1,0 +1,60 @@
+{
+ "blocks_to_maturity": 100,
+ "confirmations": 1,
+ "events": [
+  {
+   "note": "accepted by node, in best chain",
+   "status": "candidate",
+   "time": 1796334062.552088,
+   "type": "block_candidate"
+  },
+  {
+   "note": "accepted by node, in best chain",
+   "status": "submitted",
+   "time": 1796334062.552255,
+   "type": "block_submitted"
+  },
+  {
+   "note": "accepted by node, in best chain",
+   "status": "node_accepted",
+   "time": 1796334062.5546968,
+   "type": "block_accepted"
+  }
+ ],
+ "found_at": 1796334062.5511754,
+ "has_block_hex": true,
+ "hash": "5d9dc4b96c4b834c12b3833ec17f9522a68cfecdffec31d5d64d60a466e59494",
+ "header_hex": "00000020111111111111111111111111111111111111111111111111111111111111111174803d6a974893bff9371971711ae4f7b670c450ec6db28c9dc19a32b25e40f900f15365ffff7f2000000000",
+ "height": 1000,
+ "history": [
+  [
+   1796334062.551,
+   "candidate",
+   "block built"
+  ],
+  [
+   1796334062.552,
+   "submitted",
+   "sending to node"
+  ],
+  [
+   1796334062.555,
+   "node_accepted",
+   "accepted by node, in best chain"
+  ]
+ ],
+ "maturity_confirmations": 101,
+ "payout_address": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth",
+ "payout_status": "immature",
+ "prev_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+ "reject_reason": null,
+ "reward_units": 312500000,
+ "reward_xec": "3125000",
+ "rpc_code": null,
+ "status": "node_accepted",
+ "submit_attempts": 1,
+ "submit_result": "null",
+ "template_id": "6930e875a1303199",
+ "updated_at": 1796334062.554692,
+ "worker": "rig1"
+}

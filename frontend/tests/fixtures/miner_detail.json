@@ -1,0 +1,81 @@
+{
+ "abnormal_disconnects": 0,
+ "accepted": 1,
+ "address": "Paddr",
+ "best_share_difficulty": 6.366812840127798e-10,
+ "block_candidates": 1,
+ "blocks_accepted": 1,
+ "connected_for": 0.5,
+ "connects": 1,
+ "disconnects": 0,
+ "duplicates": 0,
+ "first_seen": 1796334062.5505865,
+ "hashrate": {
+  "15m": {
+   "hashrate": null,
+   "partial": true,
+   "rel_error": null,
+   "reliable": false,
+   "shares": 0,
+   "window": 900
+  },
+  "1h": {
+   "hashrate": null,
+   "partial": true,
+   "rel_error": null,
+   "reliable": false,
+   "shares": 0,
+   "window": 3600
+  },
+  "1m": {
+   "hashrate": null,
+   "partial": true,
+   "rel_error": null,
+   "reliable": false,
+   "shares": 0,
+   "window": 60
+  },
+  "24h": {
+   "hashrate": null,
+   "partial": true,
+   "rel_error": null,
+   "reliable": false,
+   "shares": 0,
+   "window": 86400
+  },
+  "5m": {
+   "hashrate": null,
+   "partial": true,
+   "rel_error": null,
+   "reliable": false,
+   "shares": 0,
+   "window": 300
+  }
+ },
+ "hashrate_average": null,
+ "hashrate_current": null,
+ "hashrate_is_estimate": true,
+ "ip": "127.0.0.1",
+ "ips": [
+  "127.0.0.1"
+ ],
+ "last_attempt_at": 1796334062.5571625,
+ "last_connect_at": 1796334062.5505865,
+ "last_disconnect_at": null,
+ "last_disconnect_reason": null,
+ "last_seen": 1796334062.5566306,
+ "last_share_ago": 0.4,
+ "last_share_at": 1796334062.5566306,
+ "online": true,
+ "online_seconds": 0.5,
+ "rejected": 3,
+ "rejected_by_reason": {
+  "unknown-job": 3
+ },
+ "sessions": 1,
+ "share_difficulty": 256.0,
+ "stale": 0,
+ "status": "online",
+ "user_agent": "test/1",
+ "worker": "rig1"
+}
