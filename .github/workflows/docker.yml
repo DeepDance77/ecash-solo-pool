@@ -6,19 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  pool:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: SHA256-Werte pruefen
-        run: |
-          grep -v '^#' ecash-node/versions.env >> "$GITHUB_ENV"
-          for k in ECASH_SHA256_AMD64 ECASH_SHA256_ARM64; do
-            v=$(grep "^$k=" ecash-node/versions.env | cut -d= -f2)
-            if [ -z "$v" ]; then echo "FEHLER: $k in ecash-node/versions.env ist leer. Eintragen aus fabien-sha256sums.0.34.6.asc (siehe docs/03-node.md)."; exit 1; fi
-          done
-      - name: eCash-Version laden
-        run: grep -v '^#' ecash-node/versions.env >> "$GITHUB_ENV"
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - name: Pool-Image (amd64 + arm64), ohne Veroeffentlichung
@@ -29,14 +20,31 @@ jobs:
           push: false
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - name: Node-Image
+  node:
+    # Die Node wird aus dem Quelltext gebaut (dauert lange); deshalb nativ pro Architektur, ohne Emulation.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-latest }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quell-Pruefsumme pruefen
+        run: |
+          grep -v '^#' ecash-node/versions.env >> "$GITHUB_ENV"
+          for k in ECASH_SRC_URL ECASH_SRC_SHA256; do
+            v=$(grep "^$k=" ecash-node/versions.env | cut -d= -f2)
+            if [ -z "$v" ]; then echo "FEHLER: $k in ecash-node/versions.env ist leer (siehe docs/03-node.md)."; exit 1; fi
+          done
+      - uses: docker/setup-buildx-action@v3
+      - name: Node-Image (ohne Veroeffentlichung)
         uses: docker/build-push-action@v6
         with:
           context: ecash-node
-          platforms: linux/amd64,linux/arm64
           push: false
           build-args: |
-            ECASH_URL_AMD64=${{ env.ECASH_URL_AMD64 }}
-            ECASH_SHA256_AMD64=${{ env.ECASH_SHA256_AMD64 }}
-            ECASH_URL_ARM64=${{ env.ECASH_URL_ARM64 }}
-            ECASH_SHA256_ARM64=${{ env.ECASH_SHA256_ARM64 }}
+            ECASH_SRC_URL=${{ env.ECASH_SRC_URL }}
+            ECASH_SRC_SHA256=${{ env.ECASH_SRC_SHA256 }}
