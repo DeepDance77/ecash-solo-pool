@@ -1,1 +1,70 @@
-1
+name: Release
+# Ausloeser: Tag vX.Y.Z (SemVer). Der Tag muss zur Datei VERSION passen.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+permissions:
+  contents: write
+  packages: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tag gegen VERSION pruefen
+        run: python scripts/check_version.py --tag "${GITHUB_REF_NAME}"
+      - name: Tests
+        run: PYTHONPATH=common:backend:tests:stratum python -m unittest discover -s tests
+      - name: SHA256-Werte pruefen
+        run: |
+          grep -v '^#' ecash-node/versions.env >> "$GITHUB_ENV"
+          for k in ECASH_SHA256_AMD64 ECASH_SHA256_ARM64; do
+            v=$(grep "^$k=" ecash-node/versions.env | cut -d= -f2)
+            if [ -z "$v" ]; then echo "FEHLER: $k in ecash-node/versions.env ist leer. Eintragen aus fabien-sha256sums.0.34.6.asc (siehe docs/03-node.md)."; exit 1; fi
+          done
+      - name: eCash-Version laden
+        run: grep -v '^#' ecash-node/versions.env >> "$GITHUB_ENV"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Kleinschreibung des Besitzers
+        run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+      - name: Pool-Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/${{ env.OWNER }}/ecash-solo-pool:${{ github.ref_name }}
+            ghcr.io/${{ env.OWNER }}/ecash-solo-pool:latest
+      - name: Node-Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ecash-node
+          platforms: linux/amd64,linux/arm64
+          push: true
+          build-args: |
+            ECASH_URL_AMD64=${{ env.ECASH_URL_AMD64 }}
+            ECASH_SHA256_AMD64=${{ env.ECASH_SHA256_AMD64 }}
+            ECASH_URL_ARM64=${{ env.ECASH_URL_ARM64 }}
+            ECASH_SHA256_ARM64=${{ env.ECASH_SHA256_ARM64 }}
+          tags: |
+            ghcr.io/${{ env.OWNER }}/ecash-solo-pool-node:${{ github.ref_name }}
+            ghcr.io/${{ env.OWNER }}/ecash-solo-pool-node:latest
+      - name: Store-Inhalt erzeugen
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          python scripts/render_store.py --owner "${GITHUB_REPOSITORY_OWNER}" --version "$VERSION" --out store-out
+          tar czf ecash-solo-pool-store-${GITHUB_REF_NAME}.tar.gz -C store-out .
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: ecash-solo-pool-store-*.tar.gz
