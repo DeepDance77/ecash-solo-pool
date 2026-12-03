@@ -1,34 +1,40 @@
-# eCash-Node = Bitcoin ABC (offizielles Release-Binary, MIT).
-# URL und SHA256 sind PFLICHT-Build-Argumente und haben absichtlich keine Standardwerte. Werte siehe ecash-node/versions.env. Der Build bricht bei falscher Pruefsumme ab.
-FROM debian:bookworm-slim
+# eCash-Node = Bitcoin ABC (MIT), aus dem offiziellen Quelltext gebaut, OHNE jemalloc.
+# Grund: Das offizielle arm64-Binary enthaelt jemalloc fuer 4-KB-Speicherseiten und bricht auf dem Raspberry Pi 5
+# (16-KB-Seiten) mit "Unsupported system page size" ab. Ohne jemalloc nutzt die Node die System-Speicherverwaltung.
+# Quell-URL und SHA256 sind PFLICHT-Build-Argumente (siehe ecash-node/versions.env). Falsche Pruefsumme = Abbruch.
+# UNGETESTET: der Build dauert lange (mehrere Stunden auf einem Pi, ca. 30-90 Minuten auf einem GitHub-Runner).
+FROM debian:trixie-slim AS build
 
-ARG TARGETARCH
-ARG ECASH_URL_AMD64
-ARG ECASH_URL_ARM64
-ARG ECASH_SHA256_AMD64
-ARG ECASH_SHA256_ARM64
+ARG ECASH_SRC_URL
+ARG ECASH_SRC_SHA256
 
 RUN set -eux; \
     apt-get update; \
-    apt-get install -y --no-install-recommends ca-certificates curl tini openssl; \
-    case "${TARGETARCH}" in \
-      amd64) url="${ECASH_URL_AMD64}"; sum="${ECASH_SHA256_AMD64}" ;; \
-      arm64) url="${ECASH_URL_ARM64}"; sum="${ECASH_SHA256_ARM64}" ;; \
-      *) echo "Unsupported TARGETARCH=${TARGETARCH}" >&2; exit 1 ;; \
-    esac; \
-    test -n "${url}" && test -n "${sum}"; \
-    curl -fsSL "${url}" -o /tmp/ecash.tgz; \
-    echo "${sum}  /tmp/ecash.tgz" | sha256sum -c -; \
-    mkdir -p /opt/ecash; \
-    tar -xzf /tmp/ecash.tgz -C /opt/ecash; \
-    rm -f /tmp/ecash.tgz; \
+    apt-get install -y --no-install-recommends ca-certificates curl bsdextrautils build-essential cmake ninja-build \
+        libssl-dev libevent-dev libboost-dev lld python3 pkgconf; \
+    test -n "${ECASH_SRC_URL}" && test -n "${ECASH_SRC_SHA256}"; \
+    curl -fsSL "${ECASH_SRC_URL}" -o /tmp/src.tgz; \
+    echo "${ECASH_SRC_SHA256}  /tmp/src.tgz" | sha256sum -c -; \
+    mkdir /src; tar -xzf /tmp/src.tgz -C /src --strip-components=1
+
+WORKDIR /src
+RUN set -eux; \
+    cmake -GNinja -B build -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_WALLET=OFF -DBUILD_QT=OFF -DBUILD_ZMQ=OFF -DUSE_JEMALLOC=OFF -DBUILD_CHRONIK=OFF -DENABLE_UPNP=OFF; \
+    (cd build && (ninja bitcoind bitcoin-cli || ninja)); \
     for b in bitcoind bitcoin-cli; do \
-      p="$(find /opt/ecash -type f -name "$b" | head -n 1)"; \
-      test -n "$p"; \
-      ln -sf "$p" "/usr/local/bin/$b"; \
+      p="$(find build -type f -name "$b" -perm -u+x | head -n 1)"; test -n "$p"; \
+      strip "$p"; install -m 0755 "$p" "/usr/local/bin/$b"; \
     done; \
-    apt-get purge -y curl; apt-get autoremove -y; \
+    if ldd /usr/local/bin/bitcoind | grep -qi jemalloc; then echo "FEHLER: bitcoind nutzt noch jemalloc" >&2; exit 1; fi
+
+FROM debian:trixie-slim
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates tini openssl 'libevent-2.1-*' 'libevent-pthreads-2.1-*' 'libssl3*'; \
     rm -rf /var/lib/apt/lists/*
+COPY --from=build /usr/local/bin/bitcoind /usr/local/bin/bitcoin-cli /usr/local/bin/
+RUN ldd /usr/local/bin/bitcoind | grep -i "not found" && exit 1 || true
 
 # Gleiche UID/GID in allen Containern, damit /secrets (0600) gemeinsam lesbar ist.
 RUN groupadd -g 1500 xec && useradd -u 1500 -g 1500 -m xec \
