@@ -30,7 +30,7 @@ jobs:
       - name: npm audit (nur Laufzeitabhaengigkeiten)
         working-directory: frontend
         run: npm install --package-lock-only --no-audit --no-fund && npm audit --omit=dev
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: pip-audit
