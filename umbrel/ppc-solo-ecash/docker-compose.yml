@@ -4,7 +4,7 @@ services:
   app_proxy:
     environment:
       # Format: <app-id>_<docker-service-name>_1
-      APP_HOST: ecash-solo-pool_web_1
+      APP_HOST: ppc-solo-ecash_web_1
       APP_PORT: 8781
 
   # Legt die Datenordner an und setzt die Rechte (Docker legt fehlende Ordner sonst als root an, die Dienste laufen als 1000:1000).

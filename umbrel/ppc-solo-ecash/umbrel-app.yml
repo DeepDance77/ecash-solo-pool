@@ -1,5 +1,5 @@
 manifestVersion: 1
-id: ecash-solo-pool
+id: ppc-solo-ecash
 category: altcoin
 name: eCash Solo Pool
 version: "__VERSION__"
@@ -33,7 +33,7 @@ submitter: eCash Solo Pool contributors
 submission: https://github.com/__GITHUB_OWNER__/ecash-solo-pool
 dependencies: []
 port: 8781
-icon: https://raw.githubusercontent.com/__GITHUB_OWNER__/__STORE_REPO__/main/ecash-solo-pool/icon.svg
+icon: https://raw.githubusercontent.com/__GITHUB_OWNER__/__STORE_REPO__/main/ppc-solo-ecash/icon.svg
 gallery: []
 path: ""
 defaultUsername: ""

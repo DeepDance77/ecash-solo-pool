@@ -1,5 +1,8 @@
 # Änderungen
 
+## Ungeveröffentlicht
+- Gemeinsamer Store für Peercoin und eCash: die eCash-App heißt jetzt `ppc-solo-ecash` (die App-ID muss mit der Store-ID `ppc-solo` beginnen). Anzeigename bleibt „eCash Solo Pool“.
+
 ## 0.1.2
 - Fehler behoben: `fastapi` 0.165 stürzt zusammen mit `opentelemetry-api` 1.46 bei jeder Anfrage ab (Dashboard wäre nicht erreichbar gewesen). Abhängigkeit auf `<1.46` begrenzt, mit echtem FastAPI geprüft (`scripts/smoke_api.py`).
 - Fehler behoben: `submitter.wait_idle()` konnte endlos laufen (hing den Release-Lauf 6 Stunden). Tests im Workflow haben jetzt ein Zeitlimit.

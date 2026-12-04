@@ -1,10 +1,10 @@
 # Phase 18 – Umbrel-Integration
 
-Dateien: `umbrel/umbrel-app-store.yml`, `umbrel/ecash-solo-pool/{umbrel-app.yml, docker-compose.yml, icon.svg}`, Erzeugungsskript `scripts/render_store.py`, Tests `tests/test_umbrel_store.py`.
+Dateien: `umbrel/umbrel-app-store.yml`, `umbrel/ppc-solo-ecash/{umbrel-app.yml, docker-compose.yml, icon.svg}`, Erzeugungsskript `scripts/render_store.py`, Tests `tests/test_umbrel_store.py`.
 
 ## Format (aus dem öffentlichen Community-Store-Template gelesen, nicht kopiert)
 - `umbrel-app-store.yml`: `id` (nur a–z und `-`), `name`.
-- App-Ordner = App-ID, **die App-ID beginnt mit der Store-ID**: Store `xec-solo`, App `ecash-solo-pool`.
+- App-Ordner = App-ID, **die App-ID beginnt mit der Store-ID**: Es gibt EINEN gemeinsamen Store für alle DeepDance-Solo-Pools: Store `ppc-solo` (Anzeigename „DeepDance Solo Pools“), Apps `ppc-solo-pool` (Peercoin) und `ppc-solo-ecash` (eCash).
 - `umbrel-app.yml` mit `manifestVersion: 1` und den üblichen Feldern; `version` als **Text**.
 - `docker-compose.yml`: Dienst `app_proxy` mit `APP_HOST: <app-id>_<dienst>_1` und `APP_PORT`; die Dienste laufen als `user: "1000:1000"` mit `init: true`; Daten unter `${APP_DATA_DIR}`.
 - **Nicht geprüft:** die aktuelle Umbrel-Spezifikation selbst (nur das Template wurde gelesen) und das Verhalten in einer echten umbrelOS-Installation.
@@ -24,11 +24,11 @@ Ein Umbrel-Community-Store ist ein **eigenes GitHub-Repository**, dessen Wurzel 
 1. Images veröffentlichen (Phase 19: GitHub Actions bauen `ghcr.io/<DEIN-NAME>/ecash-solo-pool` und `…-node`, jeweils für amd64 und arm64).
 2. Store-Inhalt erzeugen:
    ```
-   python scripts/render_store.py --owner <DEIN-GITHUB-NAME> --version 0.1.0 --out ../ecash-solo-pool-store
+   python scripts/render_store.py --owner <DEIN-GITHUB-NAME> --version 0.1.2 --out ../peercoin-solo-pool-store
    ```
    Das ersetzt die Platzhalter `__GITHUB_OWNER__`, `__VERSION__`, `__STORE_REPO__` (dein Name steht erst beim Veröffentlichen fest) und bricht bei jedem übrig gebliebenen Platzhalter ab.
-3. Den Ordner als Repository `ecash-solo-pool-store` hochladen.
-4. In umbrelOS: App Store → „Community App Stores" → URL `https://github.com/<DEIN-NAME>/ecash-solo-pool-store` hinzufügen → „eCash Solo Pool" installieren.
+3. Den Ordner `ppc-solo-ecash` in das bestehende Store-Repository `peercoin-solo-pool-store` legen und dort `umbrel-app-store.yml` ersetzen. Den Ordner `ppc-solo-pool` nicht anfassen.
+4. In umbrelOS: App Store → „Community App Stores" → URL `https://github.com/<DEIN-NAME>/peercoin-solo-pool-store` hinzufügen → „eCash Solo Pool" installieren.
 
 ## Hinweise für Betreiber
 - Dashboard über die **IP-Adresse** aufrufen: Im Container ist die LAN-IP nicht ermittelbar, die Verbindungsseite übernimmt die Adresse aus dem Browser (oder die Einstellung „Pool-Hostname").
