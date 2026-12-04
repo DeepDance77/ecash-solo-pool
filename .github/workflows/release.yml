@@ -36,7 +36,7 @@ jobs:
         run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
       - name: Node-Image bauen und per Digest veroeffentlichen
         id: build
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ecash-node
           outputs: type=image,name=ghcr.io/${{ env.OWNER }}/ecash-solo-pool-node,push-by-digest=true,name-canonical=true,push=true
@@ -96,7 +96,7 @@ jobs:
       - name: Kleinschreibung des Besitzers
         run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
       - name: Pool-Image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
