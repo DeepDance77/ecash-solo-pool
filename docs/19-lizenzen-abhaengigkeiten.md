@@ -3,7 +3,7 @@
 > **Stand:** Die Lizenzangaben stammen aus dem Wissen über die jeweiligen Projekte und wurden **nicht automatisch aus den installierten Paketen ausgelesen** (kein Netzwerk in der Entwicklungsumgebung). Vor einer Veröffentlichung bitte mit `pip-licenses` bzw. `npx license-checker --production` gegenprüfen.
 
 ## Eigener Code
-MIT (`LICENSE`). Kein Code aus ckpool (GPLv3), 5tratumOS/AxeSuite/5tratStore (BSL 1.1) oder AxeXEC.
+PolyForm Strict License 1.0.0 (`LICENSE`): nichtkommerzielle Nutzung erlaubt, Verändern und Weitergeben nicht. Die unten genannten Fremdkomponenten behalten ihre eigenen Lizenzen. Kein Code aus ckpool (GPLv3), 5tratumOS/AxeSuite/5tratStore (BSL 1.1) oder AxeXEC.
 
 ## Laufzeit-Abhängigkeiten
 | Paket | Verwendung | Lizenz |
