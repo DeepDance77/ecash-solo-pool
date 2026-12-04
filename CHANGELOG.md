@@ -1,6 +1,8 @@
 # Änderungen
 
-## Ungeveröffentlicht
+## 0.1.3
+- Node: Anschubhilfe für die Peer-Suche. Auf dem echten Pi blieb die Node nach dem Start bei 0 Verbindungen; ein von Hand erzwungenes `addnode … onetry` half. Ein Hintergrundprozess im Node-Container macht das jetzt selbst, solange keine Verbindung besteht (`PEER_KICK=0` schaltet es ab). Nur gegen ein gefälschtes `bitcoin-cli` getestet.
+- Node-Zwischenspeicher in der Umbrel-App standardmäßig 1500 MB (vorher 300).
 - Gemeinsamer Store für Peercoin und eCash: die eCash-App heißt jetzt `ppc-solo-ecash` (die App-ID muss mit der Store-ID `ppc-solo` beginnen). Anzeigename bleibt „eCash Solo Pool“.
 
 ## 0.1.2

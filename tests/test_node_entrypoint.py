@@ -160,3 +160,42 @@ class HealthcheckTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PeerKickTest(unittest.TestCase):
+    """Die Hintergrund-Anschubhilfe ruft bei 0 Verbindungen addnode ... onetry fuer Adressen aus getnodeaddresses auf
+    (gegen ein gefaelschtes bitcoin-cli getestet, NICHT gegen eine echte Node)."""
+
+    def test_kicks_peers_when_no_connections(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "bin"))
+            cli = os.path.join(d, "bin", "bitcoin-cli")
+            with open(cli, "w") as fh:
+                fh.write("#!/bin/sh\necho \"$@\" >> \"$FAKE_LOG\"\ncase \"$*\" in\n"
+                         "  *getconnectioncount*) cat \"$FAKE_STATE\" 2>/dev/null || echo 0 ;;\n"
+                         "  *getnodeaddresses*) printf '[\\n  {\\n    \"address\": \"172.93.221.151\",\\n    \"port\": 8333\\n  }\\n]\\n' ;;\n"
+                         "  *addnode*) echo 5 > \"$FAKE_STATE\" ;;\nesac\n")
+            daemon = os.path.join(d, "bin", "bitcoind")
+            with open(daemon, "w") as fh:
+                fh.write("#!/bin/sh\nsleep 6\n")
+            os.chmod(cli, 0o755)
+            os.chmod(daemon, 0o755)
+            ep = os.path.join(d, "ep.sh")
+            with open(ep, "w") as fh:
+                fh.write(read(SCRIPT).replace("sleep 90", "sleep 1").replace("sleep 60", "sleep 1"))
+            log = os.path.join(d, "log")
+            env = {"PATH": os.path.join(d, "bin") + ":" + os.environ["PATH"], "ECASH_BIN": "bitcoind", "DATA_DIR": os.path.join(d, "data"),
+                   "SECRETS_DIR": os.path.join(d, "sec"), "FAKE_LOG": log, "FAKE_STATE": os.path.join(d, "state")}
+            r = subprocess.run(["sh", ep], env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            import time
+            for _ in range(40):
+                if os.path.exists(log) and "addnode" in read(log):
+                    break
+                time.sleep(0.25)
+            self.assertIn("addnode 172.93.221.151:8333 onetry", read(log))
+
+    def test_can_be_disabled(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = run({"PEER_KICK": "0"}, os.path.join(d, "d"), os.path.join(d, "s"))
+            self.assertEqual(r.returncode, 0, r.stderr)

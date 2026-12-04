@@ -88,4 +88,29 @@ if [ "${XEC_DRYRUN:-0}" = "1" ]; then
   echo "DRYRUN: $ECASH_BIN $*"
   exit 0
 fi
+
+# Anschubhilfe fuer die Peer-Suche: Am echten Raspberry Pi blieb die Node nach dem Start bei 0 Verbindungen, obwohl die DNS-Seeds
+# Adressen lieferten. Eine von Hand erzwungene Verbindung (addnode ... onetry) brachte sie in Gang. Dieser Hintergrundprozess macht
+# genau das, solange keine Verbindung besteht. Beendet sich, sobald Verbindungen da sind. Schreibt nichts in die Konfiguration.
+if [ "${PEER_KICK:-1}" = "1" ]; then
+  (
+    cli() { bitcoin-cli "-datadir=$DATA_DIR" "-rpcport=$RPC_PORT" $NETFLAG "$@" 2>/dev/null; }
+    sleep 90
+    tries=0
+    while [ "$tries" -lt 60 ]; do
+      n="$(cli getconnectioncount || echo err)"
+      case "$n" in
+        ''|*[!0-9]*) ;;                                   # RPC noch nicht bereit
+        0)
+          echo "peer-kick: keine Verbindungen, versuche Adressen aus der Adressliste"
+          cli getnodeaddresses 8 | sed -n 's/.*"address": *"\([0-9.]*\)".*/\1/p' | head -n 8 | while read -r ip; do
+            [ -n "$ip" ] && cli addnode "$ip:8333" onetry >/dev/null
+          done ;;
+        *) echo "peer-kick: $n Verbindungen, fertig"; exit 0 ;;
+      esac
+      tries=$((tries + 1))
+      sleep 60
+    done
+  ) &
+fi
 exec "$ECASH_BIN" "$@"
