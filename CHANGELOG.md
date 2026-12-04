@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.2
+- Fehler behoben: `fastapi` 0.165 stürzt zusammen mit `opentelemetry-api` 1.46 bei jeder Anfrage ab (Dashboard wäre nicht erreichbar gewesen). Abhängigkeit auf `<1.46` begrenzt, mit echtem FastAPI geprüft (`scripts/smoke_api.py`).
+- Fehler behoben: `submitter.wait_idle()` konnte endlos laufen (hing den Release-Lauf 6 Stunden). Tests im Workflow haben jetzt ein Zeitlimit.
+
 ## 0.1.1
 - Node wird aus dem Quelltext ohne jemalloc gebaut: das offizielle arm64-Binary stürzte auf dem Raspberry Pi 5 mit „Unsupported system page size“ ab. Ungetestet.
 - Release-Workflow baut die Node nativ je Architektur und erzeugt ein Mehrarchitektur-Manifest.
