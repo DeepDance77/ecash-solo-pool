@@ -3,7 +3,7 @@
 > **Hinweis zur Zugehörigkeit:** Dieses Projekt ist **kein offizielles Produkt** von 5tratum/WillItMod und steht in keiner Verbindung zu deren Marken. Die Namen werden nur genannt, um die Kompatibilität zu beschreiben (so erlaubt es deren Markenrichtlinie). Es wurden keine Logos, Texte oder Quelltexte übernommen.
 
 ## Was bekannt ist
-Aus den öffentlichen Store-Dateien (nur gelesen) ergibt sich: Apps für 5tratumOS liegen im **Umbrel-Format** (`umbrel-app.yml` + `docker-compose.yml`). Die App aus Phase 18 (`umbrel/ecash-solo-pool/`) ist deshalb der Kandidat für 5tratumOS.
+Aus den öffentlichen Store-Dateien (nur gelesen) ergibt sich: Apps für 5tratumOS liegen im **Umbrel-Format** (`umbrel-app.yml` + `docker-compose.yml`). Die App aus Phase 18 (`umbrel/ppc-solo-ecash/`) ist deshalb der Kandidat für 5tratumOS.
 
 ## Was **nicht** bekannt ist
 Ob 5tratumOS **eigene (fremde) App-Stores** einbinden kann und wie, ist aus den vorliegenden Dateien **nicht belegt**: Im Changelog taucht ein Hinweis auf „custom store" auf, eine Spezifikation für Dritte liegt nicht vor. Auch ob die Basis (Umbrel-Compose, `app_proxy`) in allen Punkten wie in umbrelOS arbeitet, ist ungeprüft. Es wird **keine Systemdatei von 5tratumOS verändert**.
