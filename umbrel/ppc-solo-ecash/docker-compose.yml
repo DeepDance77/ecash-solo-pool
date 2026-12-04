@@ -32,7 +32,7 @@ services:
         condition: service_completed_successfully
     environment:
       ECASH_NETWORK: main
-      DBCACHE_MB: "300"
+      DBCACHE_MB: "1500"
       MAX_CONNECTIONS: "40"
       PRUNE_MB: "0"
     volumes:
