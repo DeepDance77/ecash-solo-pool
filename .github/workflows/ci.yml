@@ -19,6 +19,7 @@ jobs:
       - name: Versionen pruefen
         run: python scripts/check_version.py
       - name: Python-Tests (nur Standardbibliothek)
+        timeout-minutes: 15
         run: PYTHONPATH=common:backend:tests:stratum python -m unittest discover -s tests
 
   api-transport:
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install fastapi httpx uvicorn websockets
+      - run: pip install fastapi httpx uvicorn websockets 'opentelemetry-api>=1.44,<1.46'
       - run: PYTHONPATH=common:backend:stratum python scripts/smoke_api.py
 
   frontend:
