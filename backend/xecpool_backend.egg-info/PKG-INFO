@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: xecpool-backend
+Version: 0.1.2
+Summary: Dashboard API for eCash Solo Pool
+License: MIT
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.110
+Requires-Dist: opentelemetry-api<1.46,>=1.44
+Requires-Dist: uvicorn>=0.29
+Requires-Dist: websockets>=12
+Requires-Dist: xeccommon
+Requires-Dist: xecpool
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
