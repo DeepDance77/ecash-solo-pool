@@ -7,7 +7,7 @@ name = "xeccommon"
 version = "0.1.3"
 description = "Shared helpers (RPC client, units) for eCash Solo Pool"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = { text = "PolyForm-Strict-1.0.0" }
 dependencies = []
 
 [tool.setuptools.packages.find]

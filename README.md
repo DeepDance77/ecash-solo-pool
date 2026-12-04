@@ -76,4 +76,4 @@ Frontend: `cd frontend && npm install && npm test`.
 - [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md) Prüfungen, die nur auf echter Hardware möglich sind
 
 ## Lizenz
-MIT, siehe [`LICENSE`](LICENSE). Enthält keinen Code aus 5tratumOS, AxeSuite oder ckpool.
+[PolyForm Strict License 1.0.0](LICENSE): Nutzung für nichtkommerzielle Zwecke ist erlaubt (privat, Hobby, Bildung, gemeinnützig). Verändern, Weiterbauen, Weitergeben und kommerzielle Nutzung sind ohne Erlaubnis des Urhebers nicht erlaubt. Name und Logo „DeepDance“ gehören dem Projekt. Fremde Bestandteile (Bitcoin ABC, Peercoin Core, Bibliotheken) behalten ihre eigenen Lizenzen, siehe [`docs/19-lizenzen-abhaengigkeiten.md`](docs/19-lizenzen-abhaengigkeiten.md). Enthält keinen Code aus 5tratumOS, AxeSuite oder ckpool.
