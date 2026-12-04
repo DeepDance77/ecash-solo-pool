@@ -1,0 +1,9 @@
+fastapi>=0.110
+opentelemetry-api<1.46,>=1.44
+uvicorn>=0.29
+websockets>=12
+xeccommon
+xecpool
+
+[dev]
+pytest>=8
