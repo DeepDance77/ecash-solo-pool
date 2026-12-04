@@ -13,7 +13,7 @@ COPY frontend/ ./
 RUN node build.mjs && test -f dist/index.html
 
 # ---------- Stufe 2: Laufzeit ----------
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.15-slim-bookworm AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN apt-get update \
     && apt-get install -y --no-install-recommends tini \
