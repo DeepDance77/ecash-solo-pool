@@ -1,4 +1,5 @@
 // Verbindungsdaten fuer Miner, mit kopierfertiger Konfiguration und Erklaerung zur Portfreigabe.
+import { COIN } from "../lib/coin.ts";
 import { useApp, useLoad } from "../store.tsx";
 import { Cards, CopyBlock, Loading, Message, Panel, Table } from "../ui.tsx";
 
@@ -17,6 +18,7 @@ export function Connection() {
           { key: "port", label: "Port", value: String(d.stratum_port) }, { key: "user", label: "Benutzername", value: d.username, hint: "Adresse.Workername, den Workernamen frei wählen" },
           { key: "pw", label: "Passwort", value: d.password, hint: "beliebig" },
         ]} />
+        <p className="note">{COIN.minerUserHelp}</p>
         <h3 style={{ marginTop: "1rem" }}>Kopierfertig</h3>
         <CopyBlock text={d.miner_config.text} label="Miner-Konfiguration" />
       </Panel>
