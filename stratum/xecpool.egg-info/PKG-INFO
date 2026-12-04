@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: xecpool
+Version: 0.1.2
+Summary: Stratum V1 solo mining server for eCash (SHA256d PoW)
+License: MIT
+Requires-Python: >=3.11
+Requires-Dist: xeccommon
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"

@@ -1,0 +1,4 @@
+xeccommon
+
+[dev]
+pytest>=8

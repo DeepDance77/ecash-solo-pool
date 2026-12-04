@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xecpool"
-version = "0.1.1"
+version = "0.1.2"
 description = "Stratum V1 solo mining server for eCash (SHA256d PoW)"
 requires-python = ">=3.11"
 license = { text = "MIT" }
