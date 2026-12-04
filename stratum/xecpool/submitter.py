@@ -222,7 +222,12 @@ class BlockSubmitter:
 
     async def wait_idle(self) -> None:
         while self._tasks:
-            await asyncio.gather(*list(self._tasks), return_exceptions=True)
+            pending = [t for t in self._tasks if not t.done()]
+            self._tasks.difference_update(t for t in list(self._tasks) if t.done())   # Fertige nicht erneut abwarten (sonst Endlosschleife moeglich)
+            if pending:
+                await asyncio.gather(*pending, return_exceptions=True)
+            else:
+                await asyncio.sleep(0)
 
     # -- Einreichung ------------------------------------------------------
     async def _submit(self, rec: BlockRecord) -> None:
