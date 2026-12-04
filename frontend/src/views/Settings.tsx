@@ -5,6 +5,7 @@ import { CHOICE_LABELS, FIELD_META, GROUPS, buildPatch, restartKeysIn, toDraft, 
 import type { SchemaEntry, SettingsResponse } from "../lib/types.ts";
 import { formatBytes, formatTime } from "../lib/format.ts";
 import { walletView } from "../lib/viewmodels.ts";
+import { COIN } from "../lib/coin.ts";
 import { Confirm, Field, Loading, Message, Panel, Table, errorText } from "../ui.tsx";
 
 type Note = { tone: "ok" | "bad" | "warn"; text: string } | null;
@@ -35,10 +36,11 @@ function PayoutSection({ data, reload }: { data: SettingsResponse; reload: () =>
     <Panel title="Auszahladresse">
       {w.configured ? <p>Aktiv: <code>{w.address}</code> <span className="note">({w.kindText}, {w.network})</span></p> : <Message tone="warn">Noch keine Adresse gesetzt.</Message>}
       <p className="note">Die Belohnung eines gefundenen Blocks geht direkt an diese Adresse. Gib hier nur eine Adresse deiner eigenen Wallet ein, niemals einen privaten Schlüssel.</p>
+      <p className="note">{COIN.payoutHelp}</p>
       {note ? <Message tone={note.tone}>{note.text}</Message> : null}
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); setError(null); setConfirming(true); }}>
         <Field id="payout" label={w.configured ? "Neue Adresse" : "eCash-Adresse"}>
-          <input id="payout" type="text" autoComplete="off" spellCheck={false} value={address} onChange={onVal(setAddress)} />
+          <input id="payout" type="text" autoComplete="off" spellCheck={false} placeholder={COIN.addressExample} value={address} onChange={onVal(setAddress)} />
         </Field>
         <button className="btn" type="submit" disabled={!trimmed}>{w.configured ? "Adresse ändern …" : "Adresse speichern …"}</button>
       </form>

@@ -1,7 +1,7 @@
 {
   "name": "ecash-solo-pool-frontend",
   "private": true,
-  "version": "0.1.3",
+  "version": "0.1.4",
   "type": "module",
   "description": "Dashboard fuer eCash Solo Pool (React, TypeScript, esbuild)",
   "scripts": {
