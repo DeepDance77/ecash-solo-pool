@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: xeccommon
+Version: 0.1.2
+Summary: Shared helpers (RPC client, units) for eCash Solo Pool
+License: MIT
+Requires-Python: >=3.11
