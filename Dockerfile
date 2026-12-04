@@ -5,7 +5,7 @@
 # NICHT AUSGEFUEHRT in der Entwicklungsumgebung (kein Docker-Daemon, kein Netzwerk): siehe docs/15-docker.md.
 
 # ---------- Stufe 1: Frontend bauen ----------
-FROM node:22-bookworm-slim AS frontend
+FROM node:25-bookworm-slim AS frontend
 WORKDIR /src
 COPY frontend/package.json ./
 RUN npm install --no-audit --no-fund --loglevel=error
