@@ -1,6 +1,7 @@
-// Formatierer fuer die Anzeige (deutsche Schreibweise). Reine Funktionen ohne Seiteneffekte.
+// Formatierer fuer die Anzeige (Zahlen und Zeit je nach gewaehlter Sprache). Reine Funktionen ohne Seiteneffekte.
+import { decimalSep, getLang, locale, tr } from "./i18n.ts";
 export const DASH = "—";
-const nf = (min: number, max: number) => new Intl.NumberFormat("de-DE", { minimumFractionDigits: min, maximumFractionDigits: max });
+const nf = (min: number, max: number) => new Intl.NumberFormat(locale(), { minimumFractionDigits: min, maximumFractionDigits: max });
 const num = (v: number, min = 0, max = 0) => nf(min, max).format(v);
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
@@ -24,8 +25,12 @@ export function formatHashrate(h: number | null | undefined): string {
 export function formatDifficulty(d: number | null | undefined): string {
   if (!isNum(d) || d < 0) return DASH;
   if (d === 0) return "0";
-  if (d < 0.001) return d.toExponential(1).replace(".", ",").replace("e-", "e-").replace("e+", "e");
-  if (d < 1000) return num(d, 0, d < 1 ? 4 : d < 10 ? 2 : 0).replace(/(,\d*?)0+$/, "$1").replace(/,$/, "");
+  const dec = decimalSep();
+  if (d < 0.001) return d.toExponential(1).replace(".", dec).replace("e-", "e-").replace("e+", "e");
+  if (d < 1000) {
+    const esc = dec === "." ? "\\." : dec;
+    return num(d, 0, d < 1 ? 4 : d < 10 ? 2 : 0).replace(new RegExp(`(${esc}\\d*?)0+$`), "$1").replace(new RegExp(`${esc}$`), "");
+  }
   const suffix = ["k", "M", "G", "T", "P"];
   let i = -1;
   let v = d;
@@ -45,16 +50,17 @@ export function formatDuration(seconds: number | null | undefined): string {
   if (!isNum(seconds) || seconds < 0) return DASH;
   const s = Math.floor(seconds);
   if (s < 60) return `${s} s`;
-  if (s < 3600) { const m = Math.floor(s / 60), r = s % 60; return r ? `${m} Min ${r} s` : `${m} Min`; }
-  if (s < 86400) { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return m ? `${h} Std ${m} Min` : `${h} Std`; }
+  const [uMin, uH, uD] = getLang() === "en" ? ["min", "h", "d"] : ["Min", "Std", "T"];
+  if (s < 3600) { const m = Math.floor(s / 60), r = s % 60; return r ? `${m} ${uMin} ${r} s` : `${m} ${uMin}`; }
+  if (s < 86400) { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return m ? `${h} ${uH} ${m} ${uMin}` : `${h} ${uH}`; }
   const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600);
-  return h ? `${d} T ${h} Std` : `${d} T`;
+  return h ? `${d} ${uD} ${h} ${uH}` : `${d} ${uD}`;
 }
 
-export function formatAgo(seconds: number | null | undefined, never = "nie"): string {
+export function formatAgo(seconds: number | null | undefined, never = tr("nie")): string {
   if (!isNum(seconds)) return never;
-  if (seconds < 5) return "gerade eben";
-  return `vor ${formatDuration(seconds)}`;
+  if (seconds < 5) return tr("gerade eben");
+  return tr("vor {duration}", { duration: formatDuration(seconds) });
 }
 
 /** Satoshi (1 XEC = 100) exakt in XEC, ohne Fliesskomma-Rundung. */
@@ -64,7 +70,7 @@ export function formatXec(units: number | null | undefined): string {
   const u = Math.abs(units);
   const whole = Math.floor(u / 100);
   const frac = String(u % 100).padStart(2, "0").replace(/0+$/, "");
-  return `${neg ? "-" : ""}${num(whole)}${frac ? "," + frac : ""} XEC`;
+  return `${neg ? "-" : ""}${num(whole)}${frac ? decimalSep() + frac : ""} XEC`;
 }
 
 export function formatBytes(n: number | null | undefined): string {
@@ -79,7 +85,7 @@ export function formatBytes(n: number | null | undefined): string {
 export function formatTime(epochSeconds: number | null | undefined, timeZone?: string): string {
   if (!isNum(epochSeconds) || epochSeconds <= 0) return DASH;
   const opts: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "medium", ...(timeZone ? { timeZone } : {}) };
-  return new Intl.DateTimeFormat("de-DE", opts).format(new Date(epochSeconds * 1000));
+  return new Intl.DateTimeFormat(locale(), opts).format(new Date(epochSeconds * 1000));
 }
 
 export function shortHash(h: string | null | undefined, head = 8, tail = 6): string {

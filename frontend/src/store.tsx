@@ -3,6 +3,7 @@ import { createContext, createElement, useCallback, useContext, useEffect, useMe
 import { ApiClient, ApiRequestError } from "./lib/api.ts";
 import { LiveConnection, wsUrlFor, type LiveState } from "./lib/live.ts";
 import type { Overview } from "./lib/types.ts";
+import { tr } from "./lib/i18n.ts";
 
 export interface AppState {
   api: ApiClient;
@@ -30,7 +31,7 @@ export function AppProvider({ children, baseUrl = "" }: { children: ReactNode; b
 
   const refreshOverview = useCallback(async () => {
     try { setOverview(await api.overview()); setOverviewError(null); }
-    catch (e) { setOverviewError(e instanceof ApiRequestError ? e.message : "Fehler beim Laden"); }
+    catch (e) { setOverviewError(e instanceof ApiRequestError ? e.message : tr("Fehler beim Laden")); }
   }, [api]);
 
   // Live-Daten; solange die Verbindung nicht offen ist, wird zusaetzlich alle 10 Sekunden abgefragt.
@@ -68,7 +69,7 @@ export function useLoad<T>(load: () => Promise<T>, deps: readonly unknown[], eve
     let alive = true;
     const run = async () => {
       try { const r = await loadRef.current(); if (alive) { setData(r); setError(null); } }
-      catch (e) { if (alive) setError(e instanceof ApiRequestError ? e.message : "Fehler beim Laden"); }
+      catch (e) { if (alive) setError(e instanceof ApiRequestError ? e.message : tr("Fehler beim Laden")); }
     };
     void run();
     const t = everyMs > 0 ? setInterval(() => { void run(); }, everyMs) : null;

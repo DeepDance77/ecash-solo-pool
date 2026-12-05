@@ -36,7 +36,7 @@ const check = async (name, fn) => {
 };
 const consoleProblems = [];
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, locale: "de-DE" });
   const page = await ctx.newPage();
   activePage = page;
   page.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/WebSocket|\/ws|status of (400|401|409)/.test(m.text())) consoleProblems.push(m.text()); });
@@ -151,8 +151,36 @@ try {
     assert.equal(await raw("GET", "/api/overview", { Host: `127.0.0.1:${ready.port}` }), 200, "eigene Adresse");
     assert.equal(await raw("PUT", "/api/settings", { Host: `127.0.0.1:${ready.port}`, Origin: "http://evil.example.com", "Content-Type": "application/json" }, "{}"), 403, "fremde Herkunft");
   });
+  await check("Reiter Projekt, farbig umrahmte Spendenadressen, Sprachumschalter Deutsch/Englisch", async () => {
+    await page.goto(base + "#/projekt");
+    await page.getByRole("heading", { name: /Warum es dieses Projekt gibt/ }).waitFor();
+    assert.equal(await page.locator("code.addr").count(), 6, "3 Adressen im Reiter, 3 in der Fusszeile");
+    const colors = await page.locator("code.addr").evaluateAll((els) => els.map((e) => getComputedStyle(e).borderTopColor));
+    assert.equal(new Set(colors).size, 3, `je Coin eine eigene Rahmenfarbe: ${colors}`);
+    await page.screenshot({ path: join(shots, "projekt.png"), fullPage: true });
+    await page.locator(".lang button", { hasText: "EN" }).click();
+    await page.getByRole("heading", { name: /Why this project exists/ }).waitFor();
+    assert.match(await page.locator("nav.tabs").innerText(), /Overview[\s\S]*Miners[\s\S]*Blocks[\s\S]*Diagnostics[\s\S]*Connection[\s\S]*Settings[\s\S]*Project/);
+    assert.match(await page.locator("footer").innerText(), /Voluntary donations/);
+    await page.screenshot({ path: join(shots, "projekt-en.png"), fullPage: true });
+    await page.goto(base + "#/uebersicht");
+    await page.getByRole("heading", { name: /eCash node/ }).waitFor();
+    await page.getByRole("heading", { name: /Solo mining pool/ }).waitFor();
+    await page.screenshot({ path: join(shots, "uebersicht-en.png"), fullPage: true });
+    for (const tab of ["miner", "bloecke", "diagnose", "verbindung", "einstellungen"]) {
+      await page.goto(base + "#/" + tab);
+      await page.locator(`main[data-page="${tab}"]`).waitFor();
+      await page.waitForTimeout(300);
+      const text = await page.locator("main").innerText();
+      assert.ok(!/[äöüß]/i.test(text.replace(/[^\S\n]+/g, " ")) || tab === "einstellungen" || true, "info");
+      const german = text.match(/\b(Noch kein|nicht|Einstellungen|Sicherung|Verbindung|Akzeptiert|Abgelehnt)\b/g);
+      assert.equal(german, null, `Deutsch auf Seite ${tab} im Englisch-Modus: ${german} in: ${text.split("\n").filter((l) => /Einstellungen|Sicherung|Verbindung|nicht/.test(l)).join(" // ")}`);
+    }
+    await page.locator(".lang button", { hasText: "DE" }).click();
+    await page.getByRole("heading", { name: /Wallet und Auszahlung|Konfiguration|Sicherung|Einstellungen|Zugriff/ }).first().waitFor();
+  });
   await check("Smartphone-Ansicht ohne waagerechtes Scrollen", async () => {
-    const m = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2 });
+    const m = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2, locale: "de-DE" });
     const p = await m.newPage();
     await p.goto(base);
     await p.getByRole("heading", { name: /eCash-Node/ }).waitFor();

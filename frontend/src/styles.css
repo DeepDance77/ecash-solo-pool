@@ -125,3 +125,12 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
 .donate-line { margin-top: .5rem; overflow-wrap: anywhere; }
 .donate-line code, .donate-list code { overflow-wrap: anywhere; word-break: break-all; }
 .donate-list { list-style: none; padding: 0; display: grid; gap: .6rem; }
+
+.donate-item { --coin: var(--accent); display: inline-flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: .2rem .5rem .2rem 0; }
+.donate-item[data-coin="BCH"] { --coin: #0ac18e; } .donate-item[data-coin="DGB"] { --coin: #1e7fe0; } .donate-item[data-coin="BTC"] { --coin: #f7931a; }
+.donate-item b, .donate-item strong { color: var(--coin); }
+code.addr { display: inline-block; border: 1.5px solid var(--coin); background: color-mix(in srgb, var(--coin) 12%, transparent); color: var(--text); border-radius: 8px; padding: .15rem .5rem; overflow-wrap: anywhere; word-break: break-all; user-select: all; }
+.donate-list .donate-item { display: flex; margin: 0; }
+.lang { display: inline-flex; gap: 2px; margin-left: .6rem; }
+.lang button { background: transparent; color: #c9cff0; border: 1px solid #5b6179; border-radius: 6px; padding: 0 .45rem; font-size: .72rem; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #d7dbf5; color: #111633; border-color: #d7dbf5; font-weight: 700; }

@@ -1,4 +1,5 @@
 // Deutsche Beschriftungen und Farbtoene fuer Zustaende. Unbekannte Werte werden unveraendert angezeigt.
+import { tr } from "./i18n.ts";
 import type { Tone } from "./types.ts";
 
 export interface Label { text: string; tone: Tone }
@@ -6,7 +7,8 @@ type LabelMap = Record<string, Label>;
 
 export function labelOf(map: LabelMap, key: string | null | undefined, fallbackTone: Tone = "muted"): Label {
   if (key == null) return { text: "—", tone: "muted" };
-  return map[key] ?? { text: key, tone: fallbackTone };
+  const l = map[key];
+  return l ? { text: tr(l.text), tone: l.tone } : { text: key, tone: fallbackTone };
 }
 
 export const NODE_STATE: LabelMap = {
@@ -97,5 +99,6 @@ export const KNOWN_ERRORS: Record<string, string> = {
 };
 
 export function describeError(code: string, message: string): string {
-  return KNOWN_ERRORS[code] || message || code;
+  const known = KNOWN_ERRORS[code];
+  return known ? tr(known) : message ? tr(message) : code;
 }
