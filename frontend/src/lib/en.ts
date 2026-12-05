@@ -16,6 +16,8 @@ export const EN: Record<string, string> = {
   "Verbindung für Live-Daten": "Connection for live data",
   "Bereiche": "Sections",
   "Dieses Dashboard hat kein Passwort. Nur im eigenen Heimnetz betreiben und nie ins Internet freigeben.": "This dashboard has no password. Run it only on your own home network and never expose it to the internet.",
+  "SHA-256-Node": "SHA-256 node",
+  "SHA-256-basierte Node: Sie arbeitet mit dem SHA-256-Verfahren (doppeltes SHA-256, „SHA256d“). Dein Miner muss dieses Verfahren beherrschen.": "SHA-256 based node: it uses the SHA-256 algorithm (double SHA-256, “SHA256d”). Your miner must support this algorithm.",
   "Freiwillige Spenden:": "Voluntary donations:",
   "Sprache": "Language",
   "wird geladen …": "loading …",

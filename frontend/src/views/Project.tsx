@@ -10,6 +10,7 @@ export function Project() {
         <p>{tr("Ich hatte es satt, überall Gebühren zu zahlen. Fast jeder Pool und jeder Solo-Dienst behält einen Teil von dem, was du erarbeitest. Deshalb gibt es dieses Projekt, und deshalb sind meine Nodes davon komplett befreit:")}
           <strong>{tr(" Der Pool behält keinen Anteil.")}</strong>{tr(" Findest du einen Block, geht die Belohnung an die Adresse, die du im Dashboard hinterlegt hast.")}</p>
         <p className="note">{tr(COIN.feeNote)}</p>
+        <p className="note"><strong>{tr("SHA-256-Node")}</strong>: {tr(COIN.algoNote)}</p>
       </Panel>
       <Panel title={tr("Dein eigenes Netz, kurze Wege")}>
         <p>{tr("Das Ganze ist dafür gedacht, auf einem eigenen Raspberry Pi im Heimnetz zu laufen. Node und Miner sprechen dann direkt miteinander, ohne Umweg über fremde Server. Das spart Laufzeit und du behältst die Kontrolle über alles.")}</p>
