@@ -4,6 +4,12 @@ import type { Banner as BannerData, Card } from "./lib/viewmodels.ts";
 import type { Label } from "./lib/labels.ts";
 import type { Tone } from "./lib/types.ts";
 
+/** Text mit <strong>...</strong> ohne innerHTML: nur dieses eine Tag wird erkannt. */
+export function Rich({ text }: { text: string }) {
+  const parts = text.split(/(<strong>.*?<\/strong>)/);
+  return <>{parts.map((p, i) => (p.startsWith("<strong>") ? <strong key={i}>{p.slice(8, -9)}</strong> : <span key={i}>{p}</span>))}</>;
+}
+
 export function Badge({ label }: { label: Label }) {
   return <span className={`badge ${label.tone}`}>{label.text}</span>;
 }
@@ -41,7 +47,7 @@ export function Panel({ title, actions, children, id }: { title: string; actions
 }
 
 export function Loading({ what }: { what?: string }) {
-  return <p className="muted" role="status">{what ? `${what} wird geladen …` : "Wird geladen …"}</p>;
+  return <p className="muted" role="status">{what ? `${what} ${tr("wird geladen …")}` : tr("Wird geladen …")}</p>;
 }
 
 export function Table({ head, rows, empty }: { head: Array<{ text: string; num?: boolean }>; rows: ReactNode[][]; empty: string }) {
@@ -57,7 +63,7 @@ export function Table({ head, rows, empty }: { head: Array<{ text: string; num?:
 }
 
 /** Kopieren in die Zwischenablage; faellt auf die Auswahl zurueck, wenn der Browser es nicht erlaubt. */
-export function CopyButton({ text, label = "Kopieren" }: { text: string; label?: string }) {
+export function CopyButton({ text, label = tr("Kopieren") }: { text: string; label?: string }) {
   const [state, setState] = useState<"idle" | "done" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
@@ -73,7 +79,7 @@ export function CopyButton({ text, label = "Kopieren" }: { text: string; label?:
   };
   return (
     <button type="button" className="btn secondary" onClick={copy}>
-      {state === "done" ? "Kopiert" : state === "failed" ? "Bitte von Hand markieren" : label}
+      {state === "done" ? tr("Kopiert") : state === "failed" ? tr("Bitte von Hand markieren") : label}
     </button>
   );
 }
@@ -101,8 +107,8 @@ export function Confirm({ title, children, confirmText, danger, busy, onConfirm,
         <h2>{title}</h2>
         {children}
         <div className="row">
-          <button type="button" className="btn secondary" onClick={onCancel} disabled={busy}>Abbrechen</button>
-          <button type="button" className={`btn ${danger ? "danger" : ""}`} onClick={onConfirm} disabled={busy}>{busy ? "Bitte warten …" : confirmText}</button>
+          <button type="button" className="btn secondary" onClick={onCancel} disabled={busy}>{tr("Abbrechen")}</button>
+          <button type="button" className={`btn ${danger ? "danger" : ""}`} onClick={onConfirm} disabled={busy}>{busy ? tr("Bitte warten …") : confirmText}</button>
         </div>
       </div>
     </div>
@@ -121,6 +127,7 @@ export function Field({ id, label, help, error, children, check }: { id: string;
 
 import { ApiRequestError } from "./lib/api.ts";
 import { describeError } from "./lib/labels.ts";
+import { tr } from "./lib/i18n.ts";
 /** Fehlertext fuer Anwender: bekannte Codes uebersetzt, Feldfehler angehaengt. */
 export function errorText(e: unknown): string {
   if (e instanceof ApiRequestError) {
@@ -128,5 +135,5 @@ export function errorText(e: unknown): string {
     const d = e.details ? Object.entries(e.details).map(([k, v]) => `${k}: ${v}`).join("; ") : "";
     return d ? `${base} (${d})` : base;
   }
-  return "Unerwarteter Fehler";
+  return tr("Unerwarteter Fehler");
 }

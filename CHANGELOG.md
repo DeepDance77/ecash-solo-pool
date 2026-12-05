@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.7
+- Dashboard **zweisprachig (Deutsch/Englisch)**: Umschalter „DE | EN“ oben, die Wahl wird im Browser gemerkt; ohne Wahl richtet sich die Sprache nach dem Browser (deutsch → Deutsch, sonst Englisch). Zahlen- und Datumsformat folgen der Sprache. Hinweis: Meldungen, die das Backend selbst liefert (z. B. Fehlertexte der Server-Prüfung), erscheinen nur dann auf Englisch, wenn sie im Wörterbuch `frontend/src/lib/en.ts` stehen; sonst bleiben sie deutsch. Ein Test stellt sicher, dass jeder Dashboard-Text eine englische Übersetzung hat.
+- Die Spendenadressen stehen in farbig umrandeten Feldern (je Coin eine eigene Farbe).
+
 ## 0.1.6
 - Neuer Reiter **Projekt** (warum es das Projekt gibt, keine Pool-Gebühr, Betrieb auf dem eigenen Raspberry Pi, kostenlose Updates, Kontakt) und eine Zeile mit freiwilligen Spendenadressen (BCH, DGB, BTC) am Fuß jeder Seite.
 - Kachel „Beste Difficulty seit letztem Block": Beim ersten Start nach dem Update wird der Wert aus den gespeicherten Shares seit dem letzten gefundenen Block nachgerechnet, statt bei 0 zu beginnen. Berechnung identisch zur Spalte „Bester Share" auf der Seite Miner. Hinweis: Ein Miner wie der Bitaxe zeigt seinen Bestwert seit *seinem* Start und zählt auch Hashes, die nie als Share gesendet wurden; der Pool kennt nur gesendete, gültige Shares.

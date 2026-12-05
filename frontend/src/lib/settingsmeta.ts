@@ -1,5 +1,6 @@
 // Einstellungen: deutsche Beschriftungen, Gruppen und die Logik, das Formular aus dem Backend-Schema zu bauen,
 // Eingaben zu pruefen (Sofortrueckmeldung; der Server bleibt massgeblich) und nur Geaendertes zu senden.
+import { decimalSep, getLang, tr } from "./i18n.ts";
 import type { SchemaEntry, SettingValue, Settings } from "./types.ts";
 
 export interface FieldMeta { label: string; help?: string; unit?: string; advanced?: boolean }
@@ -56,13 +57,13 @@ export function toDraft(settings: Settings, schema: Record<string, SchemaEntry>)
   for (const [k, sc] of Object.entries(schema)) {
     if (EXCLUDED_KEYS.has(k)) continue;
     const v = settings[k];
-    d[k] = sc.type === "boolean" ? v === true : v == null ? "" : sc.type === "number" || sc.type === "integer" ? String(v).replace(".", ",") : String(v);
+    d[k] = sc.type === "boolean" ? v === true : v == null ? "" : sc.type === "number" || sc.type === "integer" ? String(v).replace(".", decimalSep()) : String(v);
   }
   return d;
 }
 
 export function parseNumber(text: string): number | null {
-  const t = text.trim().replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
+  const t = (getLang() === "en" ? text.trim().replace(/[\s,]/g, "") : text.trim().replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
   if (t === "" || !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return null;
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
@@ -71,19 +72,19 @@ export function parseNumber(text: string): number | null {
 function coerce(sc: SchemaEntry, raw: string | boolean): { value: SettingValue } | { error: string } {
   switch (sc.type) {
     case "boolean": return { value: raw === true };
-    case "choice": return sc.options.includes(String(raw)) ? { value: String(raw) } : { error: "Bitte eine Auswahl treffen." };
+    case "choice": return sc.options.includes(String(raw)) ? { value: String(raw) } : { error: tr("Bitte eine Auswahl treffen.") };
     case "text": {
       const s = String(raw);
-      if (s.length > sc.max_length) return { error: `Höchstens ${sc.max_length} Zeichen.` };
-      if (sc.pattern === "ascii" && /[^\x20-\x7E]/.test(s)) return { error: "Nur ASCII-Zeichen sind erlaubt." };
-      if (sc.pattern === "host" && s !== "" && !/^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/.test(s)) return { error: "Kein gültiger Hostname oder keine gültige IP-Adresse." };
+      if (s.length > sc.max_length) return { error: tr("Höchstens {n} Zeichen.", { n: sc.max_length }) };
+      if (sc.pattern === "ascii" && /[^\x20-\x7E]/.test(s)) return { error: tr("Nur ASCII-Zeichen sind erlaubt.") };
+      if (sc.pattern === "host" && s !== "" && !/^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/.test(s)) return { error: tr("Kein gültiger Hostname oder keine gültige IP-Adresse.") };
       return { value: s };
     }
     case "integer": case "number": {
       const n = parseNumber(String(raw));
-      if (n === null) return { error: "Bitte eine Zahl eingeben." };
-      if (sc.type === "integer" && !Number.isInteger(n)) return { error: "Bitte eine ganze Zahl eingeben." };
-      if (n < sc.min || n > sc.max) return { error: `Erlaubt ist ${sc.min} bis ${sc.max}.` };
+      if (n === null) return { error: tr("Bitte eine Zahl eingeben.") };
+      if (sc.type === "integer" && !Number.isInteger(n)) return { error: tr("Bitte eine ganze Zahl eingeben.") };
+      if (n < sc.min || n > sc.max) return { error: tr("Erlaubt ist {min} bis {max}.", { min: sc.min, max: sc.max }) };
       return { value: n };
     }
     case "address": return { value: String(raw).trim() === "" ? null : String(raw).trim() };
@@ -102,9 +103,9 @@ export function validateDraft(draft: Draft, schema: Record<string, SchemaEntry>)
   const num = (k: string) => { const sc = schema[k]; const raw = draft[k]; return sc && raw !== undefined && !errors[k] ? parseNumber(String(raw)) : null; };
   const [mn, st, mx] = [num("min_difficulty"), num("start_difficulty"), num("max_difficulty")];
   const unlimited = draft["unlimited_max_difficulty"] === true;
-  if (mn !== null && mx !== null && !unlimited && mx < mn && !errors["max_difficulty"]) errors["max_difficulty"] = "Das Maximum darf nicht unter dem Minimum liegen.";
-  if (st !== null && mn !== null && st < mn && !errors["start_difficulty"]) errors["start_difficulty"] = "Die Start-Difficulty darf nicht unter dem Minimum liegen.";
-  if (st !== null && mx !== null && !unlimited && st > mx && !errors["start_difficulty"]) errors["start_difficulty"] = "Die Start-Difficulty darf nicht über dem Maximum liegen.";
+  if (mn !== null && mx !== null && !unlimited && mx < mn && !errors["max_difficulty"]) errors["max_difficulty"] = tr("Das Maximum darf nicht unter dem Minimum liegen.");
+  if (st !== null && mn !== null && st < mn && !errors["start_difficulty"]) errors["start_difficulty"] = tr("Die Start-Difficulty darf nicht unter dem Minimum liegen.");
+  if (st !== null && mx !== null && !unlimited && st > mx && !errors["start_difficulty"]) errors["start_difficulty"] = tr("Die Start-Difficulty darf nicht über dem Maximum liegen.");
   return errors;
 }
 

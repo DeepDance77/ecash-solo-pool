@@ -1,4 +1,5 @@
 // API-Client fuer das Backend. fetch und Token-Speicher sind austauschbar (Tests). Ohne Passwort (ab 0.2.0).
+import { tr } from "./i18n.ts";
 import type {
   ApiErrorBody, Attempt, BackupEntry, BlockDetail, BlocksResponse, ConnectionInfo, DiagnosticStats, DifficultyView, ErrorEntry,
   MinersResponse, Miner, NodeInfo, Overview, PayoutResponse, PoolEvent, PoolInfo, SettingsResponse, ShareDetail, SharesResponse,
@@ -44,7 +45,7 @@ export class ApiClient {
       res = await this.doFetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal: ctrl.signal });
     } catch (e) {
       throw e instanceof DOMException && e.name === "AbortError"
-        ? new ApiRequestError(0, "timeout", "Zeitüberschreitung")
+        ? new ApiRequestError(0, "timeout", tr("Zeitüberschreitung"))
         : new ApiRequestError(0, "network", "Keine Verbindung zum Pool");
     } finally {
       clearTimeout(timer);
@@ -52,11 +53,11 @@ export class ApiClient {
     let data: unknown = null;
     const text = await res.text();
     if (text) {
-      try { data = JSON.parse(text); } catch { throw new ApiRequestError(res.status, "bad_response", "Unerwartete Antwort"); }
+      try { data = JSON.parse(text); } catch { throw new ApiRequestError(res.status, "bad_response", tr("Unerwartete Antwort")); }
     }
     if (!res.ok) {
       const err = (data ?? {}) as Partial<ApiErrorBody>;
-      throw new ApiRequestError(res.status, err.error ?? "http_error", err.message ?? `Fehler ${res.status}`, err.details);
+      throw new ApiRequestError(res.status, err.error ?? "http_error", err.message ?? tr("Fehler {status}", { status: res.status }), err.details);
     }
     return data as T;
   }
