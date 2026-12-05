@@ -8,6 +8,7 @@ import { Diagnostics } from "./views/Diagnostics.tsx";
 import { Connection } from "./views/Connection.tsx";
 import { Settings } from "./views/Settings.tsx";
 import { Project } from "./views/Project.tsx";
+import { COIN } from "./lib/coin.ts";
 import { DONATIONS } from "./lib/donate.ts";
 import { getLang, setLang, tr, type Lang } from "./lib/i18n.ts";
 
@@ -47,7 +48,7 @@ function Shell() {
       <header className="app-header">
         <div className="inner top">
           <div className="title">
-            <span className="app-name">eCash Solo Pool</span>
+            <span className="app-name">eCash Solo Pool</span><span className="algo-badge" title={tr(COIN.algoNote)}>{tr("SHA-256-Node")}</span>
             <span className="live" title={tr("Verbindung für Live-Daten")}><span className={`dot ${live === "open" ? "ok" : polling ? "info" : "warn"}`} />{liveText}</span>
             <span className="lang" role="group" aria-label={tr("Sprache")}>{(["de", "en"] as const).map((l) => <button key={l} type="button" aria-pressed={lang === l} onClick={() => switchLang(l)}>{l.toUpperCase()}</button>)}</span>
           </div>
