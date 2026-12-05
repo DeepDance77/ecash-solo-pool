@@ -3,6 +3,7 @@ import os
 import unittest
 
 from api_env import Env
+from app.migrations import LATEST_VERSION
 from app.service import ApiError
 from xecpool.address import verify_with_node
 from test_address import b58encode, cashaddr
@@ -107,7 +108,7 @@ class StatusTest(Case):
     async def test_health(self):
         await self.logged_in()
         st, data, _ = await self.env.call("GET", "/api/health")
-        self.assertEqual((st, data["ok"], data["node"]["mining_ready"], data["pool"]["running"], data["database"]["version"]), (200, True, True, True, 1))
+        self.assertEqual((st, data["ok"], data["node"]["mining_ready"], data["pool"]["running"], data["database"]["version"]), (200, True, True, True, LATEST_VERSION))
         st, live, _ = await self.env.call("GET", "/api/health/live")
         self.assertEqual((st, live), (200, {"ok": True}))
 

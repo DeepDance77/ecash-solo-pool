@@ -8,6 +8,11 @@ export interface WindowEntry {
 export type WindowKey = "1m" | "5m" | "15m" | "1h" | "24h";
 export type HashrateWindows = Record<WindowKey, WindowEntry>;
 
+export interface RoundBest {
+  since: number; best_difficulty: number; best_worker: string | null; best_time: number | null;
+  block_hash: string | null; prev_best_difficulty: number | null; prev_best_worker: string | null;
+}
+
 export interface NodeInfo {
   state: "offline" | "auth_error" | "starting" | "syncing" | "no_peers" | "synced" | string;
   message: string;
@@ -41,6 +46,7 @@ export interface NodeInfo {
   next_staking_units?: number | null;
   next_reward_xec?: string | null;
   template_height?: number | null;
+  round_best?: RoundBest | null;
   degraded: string[];
   updated_at: number;
 }

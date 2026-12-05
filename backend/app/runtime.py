@@ -83,6 +83,7 @@ class PoolRuntime:
             pass
         self.sink = EventSink(self.db, lambda: self.cfg, clock=self.clock)
         self.miners = MinerRegistry(clock=self.clock)
+        self.sink.load_round()
         self.miners.import_state(self.sink.load_miners())
         self.hub = Hub()
         self.payout = self._payout_from_settings()

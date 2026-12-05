@@ -15,6 +15,8 @@ import time
 from collections import deque
 from typing import Any, Callable
 
+from xecpool.target import DIFF1_TARGET
+
 from .db import Database, DatabaseError
 
 log = logging.getLogger("xecpool.events")
@@ -56,10 +58,49 @@ class EventSink:
         self._last_node_state: str | None = None
         self.stats = {"written": 0, "dropped_shares": 0, "dropped_events": 0, "flush_errors": 0, "skipped_shares": 0}
         self._task: asyncio.Task | None = None
+        # Beste Share-Difficulty seit dem letzten gefundenen Block (der Pool zaehlt nach jedem Fund von vorn).
+        self._round: dict = {"since": clock(), "best_difficulty": 0.0, "best_worker": None, "best_time": None,
+                             "block_hash": None, "prev_best_difficulty": None, "prev_best_worker": None}
+        self._round_dirty = True
+
+    # -- Beste Difficulty seit dem letzten Block ----------------------------------
+    def load_round(self) -> None:
+        row = self.db.query_one("SELECT * FROM pool_round WHERE id = 1")
+        if row:
+            self._round = {k: row[k] for k in self._round}
+            self._round_dirty = False
+
+    def round_info(self) -> dict:
+        return dict(self._round)
+
+    def _track_best(self, d: dict) -> None:
+        if d.get("status") not in ("accepted", "block_candidate") or not d.get("hash"):
+            return
+        try:
+            h = int(d["hash"], 16)
+        except (TypeError, ValueError):
+            return
+        if h <= 0:
+            return
+        diff = DIFF1_TARGET / h
+        if diff > self._round["best_difficulty"]:
+            self._round.update(best_difficulty=diff, best_worker=d.get("worker"), best_time=d.get("time") or self._clock())
+            self._round_dirty = True
+
+    def _new_block(self, block_hash: str | None) -> None:
+        """Ein neuer Blockkandidat beendet die Runde: Bestwert merken, von vorn zaehlen."""
+        if not block_hash or block_hash == self._round["block_hash"]:
+            return
+        r = self._round
+        self._round = {"since": self._clock(), "best_difficulty": 0.0, "best_worker": None, "best_time": None,
+                       "block_hash": block_hash, "prev_best_difficulty": r["best_difficulty"] or None,
+                       "prev_best_worker": r["best_worker"]}
+        self._round_dirty = True
 
     # -- Eingang (nie blockierend) ----------------------------------------------
     def on_share(self, rec: Any) -> None:
         d = _as_dict(rec)
+        self._track_best(d)
         settings = self._settings()
         status = d.get("status")
         if status == "accepted" and not settings.get("store_accepted_shares", True):
@@ -85,6 +126,7 @@ class EventSink:
                                              "detail": _json({"session": ev.get("session")})}))
 
     def on_block_event(self, ev: dict) -> None:
+        self._new_block(ev.get("hash"))
         self._critical.append(("block", dict(ev)))
 
     def log_error(self, source: str, message: str, detail: Any = None) -> None:
@@ -111,9 +153,11 @@ class EventSink:
         shares, events = list(self._shares), list(self._events)
         critical, node = list(self._critical), list(self._node)
         miners = self._miners
-        if not (shares or events or critical or node or miners):
+        round_dirty, round_row = self._round_dirty, dict(self._round)
+        if not (shares or events or critical or node or miners or round_dirty):
             return 0
         self._shares.clear(); self._events.clear(); self._critical.clear(); self._node.clear(); self._miners = None
+        self._round_dirty = False
         try:
             with self.db.transaction() as c:
                 if shares:
@@ -127,8 +171,11 @@ class EventSink:
                     self._write_node(c, st)
                 if miners:
                     self._write_miners(c, list(miners.values()))
+                if round_dirty:
+                    self._write_round(c, round_row)
         except (DatabaseError, Exception) as exc:  # noqa: BLE001 - alles zurueckstellen, spaeter erneut versuchen
             self.stats["flush_errors"] += 1
+            self._round_dirty = self._round_dirty or round_dirty
             log.error("flush failed, keeping %d items: %s", len(shares) + len(events) + len(critical) + len(node), exc)
             self._shares.extendleft(reversed(shares)); self._events.extendleft(reversed(events))
             self._critical.extendleft(reversed(critical)); self._node.extendleft(reversed(node))
@@ -205,6 +252,12 @@ class EventSink:
                   (st["_time"], st.get("state") or "unknown", st.get("chain"), st.get("blocks"), st.get("headers"),
                    st.get("peers"), st.get("sync_percent_estimate"), st.get("difficulty_tip"),
                    _json(data)))
+
+    @staticmethod
+    def _write_round(c, r: dict) -> None:
+        cols = ("since", "best_difficulty", "best_worker", "best_time", "block_hash", "prev_best_difficulty", "prev_best_worker")
+        c.execute(f"INSERT INTO pool_round(id,{','.join(cols)}) VALUES (1,{','.join('?' * len(cols))}) "
+                  f"ON CONFLICT(id) DO UPDATE SET {','.join(f'{k}=excluded.{k}' for k in cols)}", [r[k] for k in cols])
 
     @staticmethod
     def _write_miners(c, rows: list[dict]) -> None:

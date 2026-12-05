@@ -1,7 +1,7 @@
 // Darstellungslogik: macht aus API-Daten anzeigefertige Strukturen. Reine Funktionen (ohne React), daher vollstaendig testbar.
 import { DASH, formatAgo, formatBytes, formatDifficulty, formatDuration, formatHashrate, formatNumber, formatPercent, formatXec, formatTime, relErrorLabel, shortHash } from "./format.ts";
 import { ATTEMPT_OUTCOME, BLOCK_STATUS, DISCONNECT_REASON, MINER_STATUS, NODE_STATE, PAYOUT_STATUS, REJECT_REASON, labelOf, type Label } from "./labels.ts";
-import type { Block, Miner, NodeInfo, PayoutInfo, PoolInfo, Tone, WindowEntry, WindowKey } from "./types.ts";
+import type { Block, Miner, NodeInfo, RoundBest, PayoutInfo, PoolInfo, Tone, WindowEntry, WindowKey } from "./types.ts";
 
 export interface Card { key: string; label: string; value: string; hint?: string; tone?: Tone; title?: string }
 export interface Banner { tone: Tone; text: string }
@@ -12,6 +12,15 @@ const STALE_TIP_SECONDS = 2 * 3600;
 // ---------------------------------------------------------------- Node
 export interface NodeView { status: Label; cards: Card[]; warnings: string[]; banner: Banner | null }
 
+function bestHint(r: RoundBest | null | undefined): string {
+  if (!r) return "wartet auf Daten des Pools";
+  const parts: string[] = [];
+  parts.push(r.best_difficulty > 0 ? `von ${r.best_worker ?? "unbekannt"}` : "noch kein Share seit dem Start der Zählung");
+  parts.push(`Zählung seit ${formatTime(r.since)}`);
+  if (r.prev_best_difficulty) parts.push(`Vorherige Runde: ${formatDifficulty(r.prev_best_difficulty)}`);
+  return parts.join(" · ") + ". Nach jedem gefundenen Block beginnt die Zählung neu.";
+}
+
 export function nodeView(n: NodeInfo | null): NodeView {
   if (!n) return { status: { text: "Unbekannt", tone: "muted" }, cards: [], warnings: [], banner: null };
   const status = labelOf(NODE_STATE, n.state);
@@ -19,7 +28,8 @@ export function nodeView(n: NodeInfo | null): NodeView {
     { key: "status", label: "Node-Status", value: status.text, tone: status.tone, hint: n.message || undefined },
     { key: "sync", label: "Synchronisierung", value: formatPercent(n.sync_percent_estimate),
       hint: `Schätzung der Node · ${formatNumber(n.blocks)} von ${formatNumber(n.headers)} Blöcken` },
-    { key: "height", label: "Blockhöhe", value: formatNumber(n.blocks), hint: n.headers != null ? `Header: ${formatNumber(n.headers)}` : undefined },
+    { key: "bestdiff", label: "Beste Difficulty seit letztem Block", value: formatDifficulty(n.round_best?.best_difficulty || null),
+      hint: bestHint(n.round_best) },
     { key: "difficulty", label: "Netzwerk-Difficulty", value: formatDifficulty(n.difficulty_tip),
       hint: "Difficulty des zuletzt gefundenen Blocks, nicht das Ziel des nächsten Blocks" },
     { key: "target", label: "Netzwerk-Target (nächster Block)", value: shortHash(n.next_target, 12, 8), title: n.next_target ?? undefined,

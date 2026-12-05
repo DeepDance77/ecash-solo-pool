@@ -68,6 +68,11 @@ MIGRATIONS: list[tuple[int, str, list[str]]] = [
             detail TEXT)""",
         "CREATE INDEX idx_error_time ON error_log(time)",
     ]),
+    (2, "best share since last block", [
+        """CREATE TABLE pool_round (
+            id INTEGER PRIMARY KEY CHECK (id = 1), since REAL NOT NULL, best_difficulty REAL NOT NULL DEFAULT 0,
+            best_worker TEXT, best_time REAL, block_hash TEXT, prev_best_difficulty REAL, prev_best_worker TEXT)""",
+    ]),
 ]
 
 LATEST_VERSION = MIGRATIONS[-1][0]
