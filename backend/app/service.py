@@ -124,7 +124,8 @@ class ApiService:
                     next_miner_units=tpl.get("miner_value"),
                     next_miner_xec=format_xec(tpl["miner_value"]) if isinstance(tpl.get("miner_value"), int) else None,
                     next_minerfund_units=tpl.get("minerfund_value"), next_staking_units=tpl.get("staking_value"),
-                    template_height=tpl.get("height"))
+                    template_height=tpl.get("height"),
+                    round_best=self.sink.round_info() if self.sink else None)
         return node
 
     async def pool_info(self) -> dict:

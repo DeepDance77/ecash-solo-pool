@@ -28,6 +28,7 @@
  "subversion": "/Bitcoin ABC:0.34.6(EB32.0)/",
  "sync_blocks_percent": 100.0,
  "sync_percent_estimate": 99.99,
+ "round_best": {"since": 1000000, "best_difficulty": 1234.5, "best_worker": "rig1", "best_time": 1000100, "block_hash": null, "prev_best_difficulty": null, "prev_best_worker": null},
  "template_height": 1000,
  "tip_age_seconds": 1795334062,
  "tip_time": 1000000,

@@ -298,3 +298,55 @@ class PruneAndRunTest(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RoundBestTest(Base):
+    """Beste Share-Difficulty seit dem letzten gefundenen Block."""
+
+    @staticmethod
+    def _hash_for(diff: float) -> str:
+        from xecpool.target import DIFF1_TARGET
+        return format(int(DIFF1_TARGET / diff), "064x")
+
+    def test_tracks_maximum_of_valid_shares_only(self):
+        self.sink.on_share(share(hash=self._hash_for(50.0)))
+        self.sink.on_share(share(hash=self._hash_for(900.0), worker="rig2"))
+        self.sink.on_share(share(hash=self._hash_for(300.0)))
+        self.sink.on_share(share(status="rejected", reason="low-difficulty", hash=self._hash_for(99999.0)))
+        info = self.sink.round_info()
+        self.assertAlmostEqual(info["best_difficulty"], 900.0, delta=0.001)
+        self.assertEqual(info["best_worker"], "rig2")
+
+    def test_zero_hash_is_ignored(self):
+        self.sink.on_share(share())
+        self.assertEqual(self.sink.round_info()["best_difficulty"], 0.0)
+
+    def test_new_block_restarts_count_and_keeps_previous(self):
+        self.sink.on_share(share(hash=self._hash_for(900.0)))
+        self.clock[0] = 2000.0
+        self.sink.on_block_event(block_ev())
+        info = self.sink.round_info()
+        self.assertEqual(info["best_difficulty"], 0.0)
+        self.assertEqual(info["since"], 2000.0)
+        self.assertAlmostEqual(info["prev_best_difficulty"], 900.0, delta=0.001)
+        self.sink.on_share(share(hash=self._hash_for(40.0)))
+        self.assertAlmostEqual(self.sink.round_info()["best_difficulty"], 40.0, delta=0.001)
+
+    def test_later_events_of_same_block_do_not_restart(self):
+        self.sink.on_block_event(block_ev())
+        self.sink.on_share(share(hash=self._hash_for(70.0)))
+        self.sink.on_block_event(block_ev(typ="block_update", status="node_accepted"))
+        self.assertAlmostEqual(self.sink.round_info()["best_difficulty"], 70.0, delta=0.001)
+
+    def test_survives_restart(self):
+        self.sink.on_share(share(hash=self._hash_for(123.0)))
+        self.sink.flush()
+        again = EventSink(self.db, lambda: self.settings, clock=lambda: self.clock[0])
+        again.load_round()
+        self.assertAlmostEqual(again.round_info()["best_difficulty"], 123.0, delta=0.001)
+        self.assertEqual(again.round_info()["best_worker"], "rig1")
+
+    def test_counts_even_when_accepted_shares_are_not_stored(self):
+        self.settings["store_accepted_shares"] = False
+        self.sink.on_share(share(hash=self._hash_for(10.0)))
+        self.assertAlmostEqual(self.sink.round_info()["best_difficulty"], 10.0, delta=0.001)

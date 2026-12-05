@@ -14,7 +14,9 @@ test("Node (Echtdaten): Status, Belohnung, Target aus der Vorlage", () => {
   assert.equal(card(v.cards, "reward").value, "3.125.000 XEC");
   assert.equal(card(v.cards, "share").value, "2.562.500 XEC");
   assert.match(card(v.cards, "share").hint ?? "", /Miner Fund 250.000 XEC, Staking 312.500 XEC/);
-  assert.equal(card(v.cards, "height").value, "1.000");
+  assert.equal(card(v.cards, "bestdiff").label, "Beste Difficulty seit letztem Block");
+  assert.ok(card(v.cards, "bestdiff").hint?.includes("rig1"));
+  assert.equal(v.cards.some((c) => c.key === "height"), false);
   assert.equal(card(v.cards, "peers").value, "3");
   assert.equal(card(v.cards, "ready").value, "Ja");
   assert.equal(v.cards.length, 12);
