@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.6
+- Neuer Reiter **Projekt** (warum es das Projekt gibt, keine Pool-Gebühr, Betrieb auf dem eigenen Raspberry Pi, kostenlose Updates, Kontakt) und eine Zeile mit freiwilligen Spendenadressen (BCH, DGB, BTC) am Fuß jeder Seite.
+- Kachel „Beste Difficulty seit letztem Block": Beim ersten Start nach dem Update wird der Wert aus den gespeicherten Shares seit dem letzten gefundenen Block nachgerechnet, statt bei 0 zu beginnen. Berechnung identisch zur Spalte „Bester Share" auf der Seite Miner. Hinweis: Ein Miner wie der Bitaxe zeigt seinen Bestwert seit *seinem* Start und zählt auch Hashes, die nie als Share gesendet wurden; der Pool kennt nur gesendete, gültige Shares.
+
 ## 0.1.5
 - Dashboard (Übersicht/Node): Die Kachel „Blockhöhe“ ist ersetzt durch **„Beste Difficulty seit letztem Block“**: die höchste Difficulty, die ein Miner mit einem gültigen Share erreicht hat, mit Worker und Startzeit der Zählung. Sobald der Pool einen Block findet, beginnt die Zählung von vorn; der Bestwert der abgeschlossenen Runde steht als Hinweis daneben. Der Wert wird in der Datenbank gespeichert (neue Tabelle `pool_round`, Schema-Version 2) und übersteht Neustarts. Die Blockhöhe steht weiter beim Synchronisierungsstand und bei gefundenen Blöcken.
 

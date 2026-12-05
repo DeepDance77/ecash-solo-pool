@@ -10,4 +10,5 @@ export const COIN = {
   /** Miner, Feld „Benutzername“. */
   minerUserHelp:
     "Im Miner die Adresse ohne den Vorsatz „ecash:“ eingeben: <Adresse>.<Workername>. Der Pool zahlt immer an die im Dashboard hinterlegte Adresse.",
+  feeNote: "Die einzigen Ausgaben neben deiner Auszahlung sind die vom eCash-Netzwerk fest vorgeschriebenen (Miner Fund und Staking Reward). Sie gehören zum Protokoll und gehen nicht an dieses Projekt.",
 } as const;

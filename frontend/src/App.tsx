@@ -7,10 +7,12 @@ import { Blocks } from "./views/Blocks.tsx";
 import { Diagnostics } from "./views/Diagnostics.tsx";
 import { Connection } from "./views/Connection.tsx";
 import { Settings } from "./views/Settings.tsx";
+import { Project } from "./views/Project.tsx";
+import { DONATIONS } from "./lib/donate.ts";
 
 const ROUTES = [
   { id: "uebersicht", label: "Übersicht", view: Overview }, { id: "miner", label: "Miner", view: Miners }, { id: "bloecke", label: "Blöcke", view: Blocks },
-  { id: "diagnose", label: "Diagnose", view: Diagnostics }, { id: "verbindung", label: "Verbindung", view: Connection }, { id: "einstellungen", label: "Einstellungen", view: Settings },
+  { id: "diagnose", label: "Diagnose", view: Diagnostics }, { id: "verbindung", label: "Verbindung", view: Connection }, { id: "einstellungen", label: "Einstellungen", view: Settings }, { id: "projekt", label: "Projekt", view: Project },
 ] as const;
 
 function currentRoute(): string {
@@ -59,6 +61,7 @@ function Shell() {
       <main data-page={route}><View /></main>
       <footer className="app-footer">
         DeepDance eCash XEC Solo Node · Dieses Dashboard hat kein Passwort. Nur im eigenen Heimnetz betreiben und nie ins Internet freigeben.
+        <div className="donate-line">Freiwillige Spenden: {DONATIONS.map((d, i) => <span key={d.coin}>{i ? " · " : ""}{d.coin} <code>{d.full}</code></span>)}</div>
       </footer>
     </>
   );

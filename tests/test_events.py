@@ -350,3 +350,24 @@ class RoundBestTest(Base):
         self.settings["store_accepted_shares"] = False
         self.sink.on_share(share(hash=self._hash_for(10.0)))
         self.assertAlmostEqual(self.sink.round_info()["best_difficulty"], 10.0, delta=0.001)
+
+
+class RoundBackfillTest(Base):
+    def test_first_start_recomputes_from_stored_shares_since_last_block(self):
+        from xecpool.target import DIFF1_TARGET
+        h = lambda d: format(int(DIFF1_TARGET / d), "064x")
+        self.sink.on_share(share(t=50.0, hash=h(5000.0)))        # vor dem Block, zaehlt nicht mehr
+        self.sink.on_block_event(block_ev(found_at=100.0))
+        self.sink.flush()
+        self.sink.on_share(share(t=150.0, hash=h(800.0), worker="rigA"))
+        self.sink.on_share(share(t=160.0, hash=h(300.0)))
+        self.sink.flush()
+        self.db.execute("DELETE FROM pool_round")
+        again = EventSink(self.db, lambda: self.settings, clock=lambda: 9999.0)
+        again.load_round()
+        info = again.round_info()
+        self.assertAlmostEqual(info["best_difficulty"], 800.0, delta=0.001)
+        self.assertEqual(info["best_worker"], "rigA")
+        self.assertEqual(info["block_hash"], "aa" * 32)
+        again.on_block_event(block_ev())          # Wiederholung desselben Blocks setzt nicht zurueck
+        self.assertAlmostEqual(again.round_info()["best_difficulty"], 800.0, delta=0.001)
