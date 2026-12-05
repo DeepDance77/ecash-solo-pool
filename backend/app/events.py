@@ -69,6 +69,19 @@ class EventSink:
         if row:
             self._round = {k: row[k] for k in self._round}
             self._round_dirty = False
+            return
+        # Erster Start nach dem Update: aus den gespeicherten Shares nachrechnen, damit die Zaehlung nicht bei 0 beginnt.
+        last = self.db.query_one("SELECT hash, found_at FROM blocks ORDER BY found_at DESC LIMIT 1")
+        since = last["found_at"] if last else 0.0
+        if last:
+            self._round["block_hash"], self._round["since"] = last["hash"], last["found_at"]
+        first = None
+        for r in self.db.query("SELECT worker, time, hash FROM shares WHERE status IN ('accepted','block_candidate') "
+                               "AND hash IS NOT NULL AND time > ? ORDER BY time", (since,)):
+            first = first if first is not None else r["time"]
+            self._track_best({"status": "accepted", "hash": r["hash"], "worker": r["worker"], "time": r["time"]})
+        if first is not None and not last:
+            self._round["since"] = first
 
     def round_info(self) -> dict:
         return dict(self._round)

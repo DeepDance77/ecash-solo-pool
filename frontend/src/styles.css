@@ -121,3 +121,7 @@ details { margin: .5rem 0; } summary { cursor: pointer; font-weight: 600; }
   nav.tabs a { padding: .3rem .65rem; font-size: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.donate-line { margin-top: .5rem; overflow-wrap: anywhere; }
+.donate-line code, .donate-list code { overflow-wrap: anywhere; word-break: break-all; }
+.donate-list { list-style: none; padding: 0; display: grid; gap: .6rem; }
