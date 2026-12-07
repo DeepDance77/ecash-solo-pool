@@ -24,11 +24,11 @@ Ein Umbrel-Community-Store ist ein **eigenes GitHub-Repository**, dessen Wurzel 
 1. Images veröffentlichen (Phase 19: GitHub Actions bauen `ghcr.io/<DEIN-NAME>/ecash-solo-pool` und `…-node`, jeweils für amd64 und arm64).
 2. Store-Inhalt erzeugen:
    ```
-   python scripts/render_store.py --owner <DEIN-GITHUB-NAME> --version 0.1.2 --out ../peercoin-solo-pool-store
+   python scripts/render_store.py --owner <DEIN-GITHUB-NAME> --version 0.1.2 --out ../deepdance-solo-pools-store
    ```
    Das ersetzt die Platzhalter `__GITHUB_OWNER__`, `__VERSION__`, `__STORE_REPO__` (dein Name steht erst beim Veröffentlichen fest) und bricht bei jedem übrig gebliebenen Platzhalter ab.
-3. Den Ordner `ppc-solo-ecash` in das bestehende Store-Repository `peercoin-solo-pool-store` legen und dort `umbrel-app-store.yml` ersetzen. Den Ordner `ppc-solo-pool` nicht anfassen.
-4. In umbrelOS: App Store → „Community App Stores" → URL `https://github.com/<DEIN-NAME>/peercoin-solo-pool-store` hinzufügen → „eCash Solo Pool" installieren.
+3. Den Ordner `ppc-solo-ecash` in das bestehende Store-Repository `deepdance-solo-pools-store` legen und dort `umbrel-app-store.yml` ersetzen. Den Ordner `ppc-solo-pool` nicht anfassen.
+4. In umbrelOS: App Store → „Community App Stores" → URL `https://github.com/<DEIN-NAME>/deepdance-solo-pools-store` hinzufügen → „eCash Solo Pool" installieren.
 
 ## Hinweise für Betreiber
 - Dashboard über die **IP-Adresse** aufrufen: Im Container ist die LAN-IP nicht ermittelbar, die Verbindungsseite übernimmt die Adresse aus dem Browser (oder die Einstellung „Pool-Hostname").
