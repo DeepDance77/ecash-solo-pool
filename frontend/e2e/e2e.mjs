@@ -50,7 +50,7 @@ try {
     assert.equal(await page.getByRole("button", { name: /Anmelden|Abmelden/ }).count(), 0, "keine An-/Abmeldung");
     const brand = page.locator("a.brand");
     assert.match(await brand.innerText(), /DeepDance\s+eCash XEC Solo Node/i);
-    assert.equal(await brand.locator("svg.logo").count(), 1, "Logo vorhanden");
+    assert.equal(await brand.locator("img.logo").count(), 1, "Logo vorhanden");
     const box = await brand.boundingBox();
     assert.ok(box.x > 1280 / 2, `Marke steht rechts (Beginn bei ${box.x})`);
     assert.ok(box.y < 80, "Marke steht oben");
