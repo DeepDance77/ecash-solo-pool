@@ -22,7 +22,7 @@ class UmbrelStoreTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = cls.tmp.name
-        cls.files = render_store.render("example-user", "1.2.3", "peercoin-solo-pool-store", cls.out)
+        cls.files = render_store.render("example-user", "1.2.3", "deepdance-solo-pools-store", cls.out)
 
     @classmethod
     def tearDownClass(cls):

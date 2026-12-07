@@ -53,7 +53,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--owner", required=True, help="GitHub-Name oder -Organisation, die die Images (ghcr.io) und das Repository besitzt")
     ap.add_argument("--version", required=True)
-    ap.add_argument("--store-repo", default="peercoin-solo-pool-store", help="Name des gemeinsamen Store-Repositorys (Standard: peercoin-solo-pool-store)")
+    ap.add_argument("--store-repo", default="deepdance-solo-pools-store", help="Name des gemeinsamen Store-Repositorys (Standard: deepdance-solo-pools-store)")
     ap.add_argument("--out", required=True, help="Zielordner (wird angelegt)")
     a = ap.parse_args()
     for f in render(a.owner, a.version, a.store_repo, a.out):
