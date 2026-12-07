@@ -39,9 +39,7 @@ ul.plain { margin: .4rem 0 0; padding-left: 1.2rem; } ul.plain li { margin: .25r
 .brand .wordmark b { font-size: 1.6rem; font-weight: 800; letter-spacing: .01em;
   background: linear-gradient(90deg, #67e8f9, #c4b5fd 55%, #fda4af); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .brand .wordmark i { font-style: normal; font-size: .72rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #fde68a; margin-top: .2rem; }
-.logo { display: block; filter: drop-shadow(0 2px 8px rgba(139, 92, 246, .55)); flex: none; }
-.logo-wave { stroke-dasharray: 40; animation: dance 2.6s ease-in-out infinite; }
-@keyframes dance { 0%, 100% { stroke-dashoffset: 0; transform: translateY(0); } 50% { stroke-dashoffset: 10; transform: translateY(-1.2px); } }
+.logo { display: block; border-radius: 22%; filter: drop-shadow(0 2px 8px rgba(139, 92, 246, .55)); flex: none; }
 nav.tabs { display: flex; gap: .35rem; flex-wrap: wrap; padding-bottom: .3rem; }
 nav.tabs a { --t: var(--c1); text-decoration: none; color: #d7dbf5; padding: .38rem .9rem; border-radius: 999px; font-weight: 600; font-size: .92rem;
   border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05); transition: background .15s, transform .15s; }
