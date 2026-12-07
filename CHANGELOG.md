@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.1.9
+- Neues Icon je Coin (Farbverlauf, eigene Farbe); Tab-Symbol des Dashboards ist jetzt dasselbe wie das Icon im App Store. Keine Funktionsänderung.
+
 ## 0.1.7
 - Dashboard **zweisprachig (Deutsch/Englisch)**: Umschalter „DE | EN“ oben, die Wahl wird im Browser gemerkt; ohne Wahl richtet sich die Sprache nach dem Browser (deutsch → Deutsch, sonst Englisch). Zahlen- und Datumsformat folgen der Sprache. Hinweis: Meldungen, die das Backend selbst liefert (z. B. Fehlertexte der Server-Prüfung), erscheinen nur dann auf Englisch, wenn sie im Wörterbuch `frontend/src/lib/en.ts` stehen; sonst bleiben sie deutsch. Ein Test stellt sicher, dass jeder Dashboard-Text eine englische Übersetzung hat.
 - Die Spendenadressen stehen in farbig umrandeten Feldern (je Coin eine eigene Farbe).
