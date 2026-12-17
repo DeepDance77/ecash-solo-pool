@@ -111,6 +111,10 @@ function SettingsForm({ data, reload }: { data: SettingsResponse; reload: () => 
   const restartNeeded = restartKeysIn(patch, data.schema);
   return (
     <form onSubmit={save} aria-label={tr("Einstellungen")}>
+      <Panel title={tr("Laufende Version")}>
+        <p><strong>{data.version ?? "?"}</strong></p>
+        <p className="note">{tr("Das ist die Version, die gerade im Container läuft. Nach einem Update hier prüfen, ob die neue Version wirklich aktiv ist.")}</p>
+      </Panel>
       <label className="note"><input type="checkbox" checked={showAdvanced} onChange={(e: { target: { checked: boolean } }) => setShowAdvanced(e.target.checked)} /> {tr("Erweiterte Einstellungen anzeigen")}</label>
       {GROUPS.map((g) => (
         <Panel key={g.id} title={tr(g.title)} id={`grp-${g.id}`}>

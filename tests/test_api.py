@@ -118,6 +118,8 @@ class SettingsApiTest(Case):
         await self.logged_in()
         st, data, _ = await self.env.call("GET", "/api/settings")
         self.assertEqual(data["settings"]["stratum_port"], 9877)
+        from app import __version__
+        self.assertEqual(data["version"], __version__)
         self.assertIn("stratum_port", data["restart_required_keys"])
         st, data, _ = await self.env.call("PUT", "/api/settings", {"settings": {"diff_mode": "fixed", "stratum_port": 4000, "start_difficulty": 64}})
         self.assertEqual(st, 200)

@@ -17,7 +17,7 @@ from xecpool.address import verify_with_node
 from xeccommon.units import format_xec
 from xecpool.submitter import MATURITY
 
-from . import backup as backup_mod
+from . import __version__, backup as backup_mod
 from .db import Database, DatabaseError
 from .events import EventSink
 from .netinfo import ROUTER_HINT, detect_addresses
@@ -155,7 +155,7 @@ class ApiService:
     # ------------------------------------------------------------------ Einstellungen und Auszahladresse
     def get_settings(self) -> dict:
         s = self.settings.get_all()
-        return {"settings": s, "restart_required_keys": sorted(RESTART_KEYS), "schema": SCHEMA, "payout": self._payout_info(s)}
+        return {"version": __version__, "settings": s, "restart_required_keys": sorted(RESTART_KEYS), "schema": SCHEMA, "payout": self._payout_info(s)}
 
     async def update_settings(self, body: Any, user: str = "admin") -> dict:
         body = _need(body, settings=dict)
@@ -393,6 +393,6 @@ class ApiService:
         ok, msgs = self.db.integrity_check()
         node = await self.node_status_fn()
         pool = await self.pool.status()
-        return {"ok": bool(ok), "database": {"ok": ok, "version": self.db.schema_version()},
+        return {"ok": bool(ok), "version": __version__, "database": {"ok": ok, "version": self.db.schema_version()},
                 "node": {"state": node.get("state"), "mining_ready": node.get("mining_ready")},
                 "pool": {"running": (pool or {}).get("running")}}

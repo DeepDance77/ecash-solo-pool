@@ -32,7 +32,7 @@ from .events import EventSink
 from .node_status import fetch_node_status
 from .pool_control import LocalPoolControl
 from .service import ApiService
-from .settings import SettingsStore, stratum_config, vardiff_config
+from .settings import DEFAULTS, NODE_TUNING_ENV, SettingsStore, stratum_config, vardiff_config, write_node_tuning
 from .ws import Hub, Publisher
 
 log = logging.getLogger("xecpool.runtime")
@@ -77,6 +77,10 @@ class PoolRuntime:
         self.db = Database(os.path.join(self.data_dir, "pool.db")).open()
         self.settings_store = SettingsStore(self.db, self.clock)
         self.cfg = self.settings_store.get_all()                      # zwischengespeichert: der Mining-Pfad fragt nie die DB
+        try:                                                         # Werte aus aelteren Versionen (nur gespeichert, nie an die Node gegeben) nachtragen
+            write_node_tuning(self.secrets_dir, {k: 1 for k in NODE_TUNING_ENV if self.cfg.get(k) != DEFAULTS[k]}, self.cfg)
+        except OSError:
+            log.exception("could not write node tuning file")
         try:                                                         # Rest aus Version <= 0.1.x: es gibt kein Passwort mehr
             os.remove(os.path.join(self.secrets_dir, "setup-code"))
         except OSError:
@@ -198,6 +202,11 @@ class PoolRuntime:
         if "log_level" in changed:
             logging.getLogger("xecpool").setLevel(self.cfg["log_level"])
             applied.append("log level")
+        try:
+            write_node_tuning(self.secrets_dir, changed, self.cfg)
+        except OSError:
+            log.exception("could not write node tuning file")
+            applied.append("node settings could NOT be saved for the node (see log)")
         restart = sorted({"network", "stratum_port", "node_dbcache_mb", "node_max_connections", "node_prune_mb"} & set(changed))
         return {"applied": applied, "restart_required": restart}
 

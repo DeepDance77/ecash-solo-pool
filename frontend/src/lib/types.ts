@@ -108,7 +108,7 @@ export type SchemaEntry =
   | { type: "choice"; options: string[]; default: SettingValue; restart: boolean }
   | { type: "text"; max_length: number; pattern: string; default: SettingValue; restart: boolean }
   | { type: "address"; nullable: boolean; default: SettingValue; restart: boolean };
-export interface SettingsResponse { settings: Settings; restart_required_keys: string[]; schema: Record<string, SchemaEntry>; payout: PayoutInfo }
+export interface SettingsResponse { version?: string; settings: Settings; restart_required_keys: string[]; schema: Record<string, SchemaEntry>; payout: PayoutInfo }
 export interface UpdateSettingsResult {
   changed: string[]; restart_required: string[]; payout_changed: boolean; applied: { applied?: string[]; restart_required?: string[] };
   settings: Settings; payout: PayoutInfo;
