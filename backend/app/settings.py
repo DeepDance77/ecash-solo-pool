@@ -256,3 +256,35 @@ class SettingsStore:
 
     def payout_history(self, limit: int = 50) -> list[dict]:
         return self.db.query("SELECT * FROM payout_history ORDER BY id DESC LIMIT ?", (limit,))
+
+
+NODE_TUNING_FILE = "node-tuning.env"
+NODE_TUNING_ENV = {"node_dbcache_mb": "DBCACHE_MB", "node_max_connections": "MAX_CONNECTIONS", "node_prune_mb": "PRUNE_MB"}
+
+
+def write_node_tuning(secrets_dir: str, changed: dict, settings: dict) -> list[str]:
+    """Schreibt geaenderte Node-Einstellungen in <secrets>/node-tuning.env, das die Node beim Start liest (fb-node/entrypoint.sh).
+    Nur Schluessel, die der Nutzer wirklich geaendert hat; alles andere bleibt, wie es im Compose steht.
+    Ohne diese Datei haette die Einstellung keine Wirkung: die Node bekommt ihre Werte sonst nur aus dem Compose."""
+    import os
+    keys = [k for k in NODE_TUNING_ENV if k in changed]
+    if not keys:
+        return []
+    path = os.path.join(secrets_dir, NODE_TUNING_FILE)
+    cur: dict[str, str] = {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                k, sep, v = line.strip().partition("=")
+                if sep and k in NODE_TUNING_ENV.values():
+                    cur[k] = v
+    except FileNotFoundError:
+        pass
+    for k in keys:
+        cur[NODE_TUNING_ENV[k]] = str(int(settings[k]))
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write("".join(f"{k}={v}\n" for k, v in sorted(cur.items())))
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)
+    return keys
