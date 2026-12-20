@@ -12,6 +12,8 @@ Eigene eCash Full Node mit Stratum-V1-Solo-Mining-Pool für Raspberry Pi 5 (ARM6
 ## Status: in Entwicklung (0.1.0)
 Gegen eine **simulierte** Node getestet. **Nicht gelaufen:** Docker-Bau, Test gegen eine echte eCash-Node, Raspberry Pi, umbrelOS, 5tratumOS, GitHub-Workflows. Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md). Die Node wird aus dem Quelltext ohne jemalloc gebaut, weil das offizielle arm64-Binary auf dem Raspberry Pi 5 (16-KB-Seiten) abstürzt ([`docs/03-node.md`](docs/03-node.md)).
 
+**Mainnet (Meldung des Betreibers, 2026-12-20, nicht nachgeprüft):** Pool bekommt Daten von der Node (Kachel „wartet auf Daten“ ist weg), Diagnose-Tab grün. Kein Blockfund, kein Dauertest; weiterhin nicht produktionsreif freigegeben. Einzelheiten: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md).
+
 Läuft neben dem Peercoin Solo Pool auf demselben Pi: eigene Ports (Dashboard 8781, Stratum 9877, P2P 8333).
 
 ## Systemvoraussetzungen

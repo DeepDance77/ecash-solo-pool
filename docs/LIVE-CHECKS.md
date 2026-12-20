@@ -20,3 +20,7 @@ Aufruf auf dem Pi: `docker exec -i <web-container> python - [--address <adresse>
 | Node-Bau aus Quelltext (ohne jemalloc), Start auf Pi 5 | ungetestet; offizielles Binary stürzte am Pi ab |
 | Reife 100 | ungeprüft |
 | Echter Blockfund | nicht erfolgt |
+
+## Im Mainnet gemeldet (Betreiber, Stand 2026-12-20)
+- [x] Pool bekommt Daten von der Node (Kachel „wartet auf Daten“ ist weg), Diagnose-Tab grün. Quelle: Meldung des Betreibers im Chat („alles erledigt und grün“), **ohne Logs, Messwerte oder Fotos**; von uns nicht nachgeprüft.
+- **Kein Blockfund** gemeldet. Ein Dauertest (mehrere Tage, Neustarts, Node im Rückstand) ist nicht belegt. Der Pool bleibt **nicht produktionsreif freigegeben**.
