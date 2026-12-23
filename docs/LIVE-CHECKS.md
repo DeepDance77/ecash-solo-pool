@@ -13,7 +13,7 @@ Aufruf auf dem Pi: `docker exec -i <web-container> python - [--address <adresse>
 | Offen | Status |
 |---|---|
 | Vorlagenform (minerfund/stakingrewards) | **im Mainnet gelesen und verarbeitet** (siehe Mainnet-Vorabprüfung) |
-| Output-Reihenfolge, Tx-Version 2 | ungeprüft |
+| Output-Reihenfolge, Tx-Version 2 | Block im proposal-Modus als gültig bewertet; Einreichen eines echten Blocks steht aus |
 | `-avalanchestakingrewards=1` | Staking-Belohnung erschien in der Mainnet-Vorlage; Wirkung der Option einzeln nicht belegt |
 | `validateaddress` liefert scriptPubKey | ungeprüft |
 | Node-Bau aus Quelltext, arm64-Binary | im CI gebaut und gestartet (amd64 und arm64), Pi 5 selbst nicht geprüft |
@@ -32,7 +32,7 @@ Ausgabe vom Betreiber im Chat eingefügt, von mir gelesen (nicht selbst ausgefü
 - Die Vorlage nannte **zwei Pflichtausgaben**: Miner Fund (mindestens 100.001.476 Satoshi) und Staking-Belohnung (mindestens 31.250.461 Satoshi). Der Pool hat beide gelesen; für die Auszahladresse blieben 181.252.677 Satoshi. (In einem früheren Lauf wenige Sekunden zuvor stand nur der Miner Fund in der Vorlage; die Staking-Belohnung erschien erst später. Beides wird verarbeitet.)
 - Ein vom Pool gebauter Block (Nonce 0, ohne Proof-of-Work) wurde von der Mainnet-Node im proposal-Modus als **GÜLTIG** bewertet. Gegenproben (falsche Merkle-Wurzel, falscher Vorgängerhash) wurden abgelehnt.
 - Die Node akzeptierte im proposal-Modus auch eine Coinbase **ohne** Pflichtausgaben, setzt sie dort also nicht durch. Ob sie beim echten Einreichen eines Blocks durchgesetzt werden, ist damit **nicht bewiesen**; der Pool schließt sie immer ein.
-- **Grenze:** Der proposal-Modus prüft den Proof-of-Work nicht. Ein echter Blockfund steht weiter aus (Höhe in der Praxis: viel zu schwer für einen Heim-Miner, siehe unten „Kein Blockfund“).
+- **Grenze:** Der proposal-Modus prüft den Proof-of-Work nicht. Ein echter Blockfund steht weiter aus.
 
 ## Im Mainnet gemeldet (Betreiber, Stand 2026-12-20)
 - [x] Pool bekommt Daten von der Node (Kachel „wartet auf Daten“ ist weg), Diagnose-Tab grün. Quelle: Meldung des Betreibers im Chat („alles erledigt und grün“), **ohne Logs, Messwerte oder Fotos**; von uns nicht nachgeprüft.
