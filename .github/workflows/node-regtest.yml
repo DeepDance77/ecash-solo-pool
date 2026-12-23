@@ -1,0 +1,66 @@
+name: Node + Regtest gegen echte eCash-Node
+# Baut die ECHTE eCash-Node (Bitcoin ABC, Quelle und Pruefsumme aus ecash-node/versions.env, ohne jemalloc) NATIV je Architektur
+# (amd64 auf ubuntu-latest, arm64 auf dem nativen ARM-Runner, also dieselbe Architektur wie der Raspberry Pi 5), startet zwei
+# verbundene Regtest-Nodes und laesst den Pool mit dem Testminer drei Bloecke finden, die die Node annehmen muss.
+# Aendert nichts, veroeffentlicht nichts. Der erste Lauf kompiliert die Node (lang), spaetere Laeufe nutzen den Build-Cache.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["stratum/**", "common/**", "backend/**", "scripts/regtest_e2e.py", "ecash-node/**", ".github/workflows/node-regtest.yml"]
+permissions:
+  contents: read
+jobs:
+  node:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-latest }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Quelle laden
+        run: grep -v '^#' ecash-node/versions.env >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+      - name: Node-Image bauen (${{ matrix.arch }})
+        uses: docker/build-push-action@v6
+        with:
+          context: ecash-node
+          platforms: linux/${{ matrix.arch }}
+          load: true
+          tags: ecash-node:ci
+          build-args: |
+            ECASH_SRC_URL=${{ env.ECASH_SRC_URL }}
+            ECASH_SRC_SHA256=${{ env.ECASH_SRC_SHA256 }}
+          cache-from: type=gha,scope=ecash-node-${{ matrix.arch }}
+          cache-to: type=gha,scope=ecash-node-${{ matrix.arch }},mode=max
+      - name: Rauchtest
+        run: |
+          docker run --rm --entrypoint bitcoind ecash-node:ci --version | head -3
+          docker run --rm --entrypoint sh ecash-node:ci -c 'uname -m; ldd /usr/local/bin/bitcoind | grep -ci "not found" || true; ldd /usr/local/bin/bitcoind | grep -ci jemalloc || true'
+      - name: Zwei verbundene Regtest-Nodes starten
+        run: |
+          docker run -d --name n1 --network host --entrypoint sh ecash-node:ci -c \
+            'mkdir -p /tmp/d1 && exec bitcoind -regtest -printtoconsole -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 -port=19002 -listen=1 -avalanchestakingrewards=1'
+          docker run -d --name n2 --network host --entrypoint sh ecash-node:ci -c \
+            'mkdir -p /tmp/d2 && exec bitcoind -regtest -printtoconsole -datadir=/tmp/d2 -rpcuser=u -rpcpassword=p -rpcport=19005 -port=19004 -listen=1 -connect=127.0.0.1:19002 -avalanchestakingrewards=1'
+          for i in $(seq 1 60); do docker exec n1 bitcoin-cli -regtest -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 getblockchaininfo >/dev/null 2>&1 && break; sleep 2; done
+          sleep 5
+          docker exec n1 bitcoin-cli -regtest -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 getconnectioncount
+          docker exec n1 bitcoin-cli -regtest -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 getblockchaininfo | head -12
+      - name: Startblock erzeugen (beendet den Initial Block Download)
+        run: |
+          A=$(PYTHONPATH=stratum python -c "import os; from xecpool.address import cashaddr_encode; print(cashaddr_encode('ecregtest','p2pkh',os.urandom(20)))")
+          docker exec n1 bitcoin-cli -regtest -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 generatetoaddress 1 "$A"
+          sleep 3
+          docker exec n2 bitcoin-cli -regtest -datadir=/tmp/d2 -rpcuser=u -rpcpassword=p -rpcport=19005 getblockcount
+      - name: Blockfindung gegen die echte Node
+        run: PYTHONPATH=common:backend:tests:stratum python scripts/regtest_e2e.py --rpc-url http://127.0.0.1:19001/ --rpc-user u --rpc-password p --blocks 3
+      - name: Node-Protokoll bei Fehler
+        if: failure()
+        run: docker logs n1 2>&1 | tail -80; docker logs n2 2>&1 | tail -40
