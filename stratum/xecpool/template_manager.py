@@ -108,7 +108,8 @@ class TemplateManager:
     # -- Kern --------------------------------------------------------------
     async def _fetch(self, longpollid: str | None = None, timeout: float | None = None) -> BlockTemplate:
         return await run_blocking(lambda: fetch_template(
-            self.rpc, longpollid=longpollid, timeout=timeout or self.rpc_timeout, pow_limit=self.pow_limit))
+            self.rpc, longpollid=longpollid, timeout=timeout or self.rpc_timeout, pow_limit=self.pow_limit,
+            regtest=self.chain == "regtest"))
 
     async def refresh(self, reason: str = "manual") -> str | None:
         """Holt sofort eine frische Vorlage. Liefert die Ereignisart oder None."""

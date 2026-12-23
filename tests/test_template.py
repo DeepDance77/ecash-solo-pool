@@ -46,6 +46,17 @@ class ParseTest(unittest.TestCase):
         self.assertIn("no-required-outputs", t.warnings)
         self.assertEqual(t.miner_value, t.coinbase_value)
 
+    def test_empty_minerfund_only_in_regtest(self):
+        """Echte Node im Regtest (CI gemessen): Miner Fund ohne Adressen. Mainnet: weiter Fehler. Regtest: keine Pflichtausgabe."""
+        d = gbt(required="minerfund")
+        d["coinbasetxn"]["minerfund"] = {"addresses": [], "minimumvalue": MINERFUND_MIN}
+        self.assertEqual(code_of(lambda: parse_template(d)), "bad-required-output")
+        t = parse_template(d, regtest=True)
+        self.assertEqual(t.required_outputs, ())
+        self.assertEqual(t.miner_value, t.coinbase_value)
+        d["coinbasetxn"]["minerfund"] = {"addresses": "x", "minimumvalue": MINERFUND_MIN}     # kein Freibrief fuer kaputte Antworten
+        self.assertEqual(code_of(lambda: parse_template(d, regtest=True)), "bad-required-output")
+
     def test_required_output_problems_are_rejected(self):
         d = gbt()
         d["coinbasetxn"]["minerfund"]["minimumvalue"] = 0.25            # kein Satoshi-Betrag: nicht raten

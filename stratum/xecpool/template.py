@@ -142,8 +142,10 @@ def _one(entry: object) -> dict:
     return entry
 
 
-def parse_required_outputs(raw: dict) -> list[RequiredOutput]:
-    """Pflichtausgaben aus der Vorlage (siehe Modul-Docstring). Leere Liste, wenn keine genannt sind."""
+def parse_required_outputs(raw: dict, *, allow_empty_minerfund: bool = False) -> list[RequiredOutput]:
+    """Pflichtausgaben aus der Vorlage (siehe Modul-Docstring). Leere Liste, wenn keine genannt sind.
+    allow_empty_minerfund: NUR fuer den Regtest. Dort nennt die echte Node (im CI gemessen, Bitcoin ABC 0.34.6) den Miner Fund ohne
+    Adressen; dann gibt es keine Pflichtausgabe. Im Mainnet bleibt eine leere Adressliste ein Fehler."""
     out: list[RequiredOutput] = []
     cbt = raw.get("coinbasetxn")
     cbt = cbt if isinstance(cbt, dict) else {}
@@ -159,13 +161,17 @@ def parse_required_outputs(raw: dict) -> list[RequiredOutput]:
             script = _script_hex(mf["script"])
         else:
             addrs = mf.get("addresses")
-            if not isinstance(addrs, list) or not addrs or not isinstance(addrs[0], str):
+            if allow_empty_minerfund and isinstance(addrs, list) and not addrs:
+                script = None
+            elif not isinstance(addrs, list) or not addrs or not isinstance(addrs[0], str):
                 raise TemplateError("bad-required-output", "minerfund has no addresses")
-            try:
-                script = script_from_cashaddr(addrs[0])      # jede der genannten Adressen waere gueltig, die erste genuegt
-            except AddressError as exc:
-                raise TemplateError("bad-required-output", f"minerfund address: {exc}") from None
-        out.append(RequiredOutput("minerfund", script, _amount(mf, "minimumvalue", "amount")))
+            else:
+                try:
+                    script = script_from_cashaddr(addrs[0])  # jede der genannten Adressen waere gueltig, die erste genuegt
+                except AddressError as exc:
+                    raise TemplateError("bad-required-output", f"minerfund address: {exc}") from None
+        if script is not None:
+            out.append(RequiredOutput("minerfund", script, _amount(mf, "minimumvalue", "amount")))
 
     # -- Staking-Belohnung
     sr = raw.get("stakingrewards")
@@ -180,7 +186,7 @@ def parse_required_outputs(raw: dict) -> list[RequiredOutput]:
     return out
 
 
-def parse_template(raw: dict, *, pow_limit: int | None = None) -> BlockTemplate:
+def parse_template(raw: dict, *, pow_limit: int | None = None, regtest: bool = False) -> BlockTemplate:
     if not isinstance(raw, dict):
         raise TemplateError("bad-template", "not an object")
     warnings: list[str] = []
@@ -235,7 +241,7 @@ def parse_template(raw: dict, *, pow_limit: int | None = None) -> BlockTemplate:
         txs.append(TemplateTx(t["data"], t["txid"], wtxid, int(t.get("fee", 0)), int(t.get("weight", 0)),
                               int(t.get("sigops", 0))))
 
-    required = parse_required_outputs(raw)
+    required = parse_required_outputs(raw, allow_empty_minerfund=regtest)
     if not required:
         warnings.append("no-required-outputs")   # auf Mainnet ungewoehnlich: der Miner Fund ist Pflicht
     if sum(o.min_value for o in required) >= coinbase_value:
@@ -256,7 +262,7 @@ def parse_template(raw: dict, *, pow_limit: int | None = None) -> BlockTemplate:
 
 
 def fetch_template(rpc: RpcClient, *, longpollid: str | None = None, timeout: float | None = None,
-                   pow_limit: int | None = None) -> BlockTemplate:
+                   pow_limit: int | None = None, regtest: bool = False) -> BlockTemplate:
     """Blockierend. Fuer asyncio: asyncio.to_thread(fetch_template, ...)."""
     req: dict = {}
     if longpollid:
@@ -271,7 +277,7 @@ def fetch_template(rpc: RpcClient, *, longpollid: str | None = None, timeout: fl
         if exc.code == RPC_CLIENT_IN_INITIAL_DOWNLOAD:
             raise TemplateNotReady(f"initial block download: {exc.message}") from None
         raise
-    return parse_template(raw, pow_limit=pow_limit)
+    return parse_template(raw, pow_limit=pow_limit, regtest=regtest)
 
 
 def interpret_bip22_result(result: object) -> tuple[bool, str]:
