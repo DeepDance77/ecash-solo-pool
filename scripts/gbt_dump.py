@@ -45,8 +45,12 @@ def shorten(obj, depth=0):
 
 
 def main() -> int:
-    user, password, port = creds()
-    rpc = RpcClient(f"http://{os.environ.get('NODE_HOST', 'node')}:{port}/", user, password, timeout=60)
+    if "--rpc-url" in sys.argv:   # ohne Pool-Container, z. B. im CI gegen eine Regtest-Node: --rpc-url URL --rpc-user U --rpc-password P
+        arg = lambda n: sys.argv[sys.argv.index(n) + 1]            # noqa: E731
+        rpc = RpcClient(arg("--rpc-url"), arg("--rpc-user"), arg("--rpc-password"), timeout=60)
+    else:
+        user, password, port = creds()
+        rpc = RpcClient(f"http://{os.environ.get('NODE_HOST', 'node')}:{port}/", user, password, timeout=60)
     try:
         info = rpc.call("getnetworkinfo")
         print("Node:", info.get("subversion"), "| Verbindungen:", info.get("connections"))

@@ -61,6 +61,9 @@ jobs:
           docker exec n2 bitcoin-cli -regtest -datadir=/tmp/d2 -rpcuser=u -rpcpassword=p -rpcport=19005 getblockcount
       - name: Blockfindung gegen die echte Node
         run: PYTHONPATH=common:backend:tests:stratum python scripts/regtest_e2e.py --rpc-url http://127.0.0.1:19001/ --rpc-user u --rpc-password p --blocks 3
+      - name: Rohe Blockvorlage der echten Node (Diagnose bei Fehler)
+        if: failure()
+        run: PYTHONPATH=common:stratum python scripts/gbt_dump.py --rpc-url http://127.0.0.1:19001/ --rpc-user u --rpc-password p || true
       - name: Node-Protokoll bei Fehler
         if: failure()
         run: docker logs n1 2>&1 | tail -80; docker logs n2 2>&1 | tail -40
