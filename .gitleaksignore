@@ -1,0 +1,2 @@
+# Fehlalarm: oeffentliche CashAddr-Testadresse (eToken-Praefix) in einem Test, der solche Adressen ablehnen muss. Kein Geheimnis.
+b1c83e7dbaeab7077b58ce9a6624ee2d731edf82:tests/test_address.py:generic-api-key:137
