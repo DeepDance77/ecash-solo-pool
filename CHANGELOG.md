@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.1.12
+- Bitcoin ABC (eCash-Node) auf **0.34.7** aktualisiert (Quelltext-Prüfsumme aus der signierten Datei von download.bitcoinabc.org; Signatur nicht geprüft). Chronik-Korrekturen und ein Fix für `getavalancheinfo`. Der Pool-Code ist unverändert; die neue Node ist noch nicht auf dem Pi getestet (die CI baut sie und prüft sie gegen den Regtest).
+
 ## 0.1.11
 - Die Einstellungen zeigen ganz oben die **laufende Version** (auch in `/api/settings` und `/api/health` als `version`), damit man nach einem Update sieht, ob die neue Version wirklich läuft.
 - **Fehler behoben: Die Einstellungen „Datenbank-Cache“, „Maximale Verbindungen“ und „Speicher begrenzen“ wurden nur gespeichert und nie an die Node weitergegeben.** Jetzt schreibt der Pool sie in `node-tuning.env`, die die Node beim Start liest (nur Werte, die vom Standard abweichen). Sie wirken nach einem Neustart der App; liest die Node die Datei vor dem Pool, braucht es einen zweiten Neustart. Nicht mit einer echten Node getestet.

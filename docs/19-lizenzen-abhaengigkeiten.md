@@ -13,7 +13,7 @@ PolyForm Strict License 1.0.0 (`LICENSE`): nichtkommerzielle Nutzung erlaubt, Ve
 | uvicorn | ASGI-Server | BSD-3-Clause |
 | websockets | WebSocket für uvicorn | BSD-3-Clause |
 | React, React DOM | Dashboard | MIT |
-| Bitcoin ABC 0.34.6 (Quelltext, selbst gebaut ohne jemalloc) | Node (eigener Container) | MIT |
+| Bitcoin ABC 0.34.7 (Quelltext, selbst gebaut ohne jemalloc) | Node (eigener Container) | MIT |
 | tini | Init im Pool-Container | MIT |
 
 ## Nur Entwicklung / Test
